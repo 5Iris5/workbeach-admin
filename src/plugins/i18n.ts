@@ -8,24 +8,57 @@ import { storageLocal, isObject } from "@pureadmin/utils";
 import enLocale from "element-plus/es/locale/lang/en";
 import zhLocale from "element-plus/es/locale/lang/zh-cn";
 
-const siphonI18n = (function () {
-  // 仅初始化一次国际化配置
-  const cache = Object.fromEntries(
-    Object.entries(
-      import.meta.glob("../../locales/*.y(a)?ml", { eager: true })
-    ).map(([key, value]: any) => {
-      const matched = key.match(/([A-Za-z0-9-_]+)\./i)[1];
-      return [matched, value.default];
-    })
-  );
-  return (prefix = "zh-CN") => {
-    return cache[prefix];
-  };
+// 语言包目录：locales/<语言>/[目录/]词条.yaml（借鉴按页面拆词条的组织方式）
+// key 路径 = 所在目录路径 + yaml 内容的顶层 key，文件名仅作物理组织、不影响 key：
+//   locales/zh/login.yaml 中 login: { pureUsername }  -> t("login.pureUsername")
+//   locales/zh/layout.yaml 中 buttons: { pureLogin }  -> t("buttons.pureLogin")
+//   locales/zh/routes/welcome.yaml 中 welcome: { title } -> t("routes.welcome.title")
+// 新增词条只需在对应语言目录下新建/编辑 yaml 文件，无需改动本文件
+const localeModules = import.meta.glob("../../locales/**/*.y(a)?ml", {
+  eager: true
+});
+
+/** 深合并，避免不同文件中同名子对象相互覆盖 */
+function deepMerge(target, source) {
+  Object.keys(source).forEach(key => {
+    if (source[key] && isObject(source[key]) && !Array.isArray(source[key])) {
+      target[key] = target[key] || {};
+      deepMerge(target[key], source[key]);
+    } else {
+      target[key] = source[key];
+    }
+  });
+  return target;
+}
+
+/** 按语言聚合所有词条文件：{ zh: {...}, en: {...} }，仅初始化一次 */
+const projectMessages = (() => {
+  const messages = {};
+  Object.entries(localeModules).forEach(([path, mod]: any) => {
+    // '../../locales/zh/routes/welcome.yaml' -> ['zh', ['routes']]（末段为文件名，不参与 key）
+    const matched = path.match(/locales\/([^/]+)\/(.+)\.ya?ml$/);
+    if (!matched || !mod.default) return;
+    const [, lang, rest] = matched;
+    messages[lang] = messages[lang] || {};
+    let cursor = messages[lang];
+    rest
+      .split("/")
+      .slice(0, -1)
+      .forEach(key => {
+        cursor[key] = cursor[key] || {};
+        cursor = cursor[key];
+      });
+    deepMerge(cursor, mod.default);
+  });
+  return messages;
 })();
+
+/** 获取指定语言的项目词条（不含组件库词条） */
+const siphonI18n = (lang = "zh") => projectMessages[lang] || {};
 
 export const localesConfigs = {
   zh: {
-    ...siphonI18n("zh-CN"),
+    ...siphonI18n("zh"),
     ...zhLocale
   },
   en: {
@@ -60,7 +93,7 @@ function getObjectKeys(obj) {
 
 /** 将展开的key缓存 */
 const keysCache: Map<string, Set<string>> = new Map();
-const flatI18n = (prefix = "zh-CN") => {
+const flatI18n = (prefix = "zh") => {
   let cache = keysCache.get(prefix);
   if (!cache) {
     cache = getObjectKeys(siphonI18n(prefix));
@@ -70,7 +103,7 @@ const flatI18n = (prefix = "zh-CN") => {
 };
 
 /**
- * 国际化转换工具函数（自动读取根目录locales文件夹下文件进行国际化匹配）
+ * 国际化转换工具函数（自动读取根目录locales文件夹下对应语言目录的yaml文件进行国际化匹配）
  * @param message message
  * @returns 转化后的message
  */
@@ -88,9 +121,9 @@ export function transformI18n(message: any = "") {
 
   const key = message.match(/(\S*)\./)?.input;
 
-  if (key && flatI18n("zh-CN").has(key)) {
+  if (key && flatI18n("zh").has(key)) {
     return i18n.global.t.call(i18n.global.locale, message);
-  } else if (!key && Object.hasOwn(siphonI18n("zh-CN"), message)) {
+  } else if (!key && Object.hasOwn(siphonI18n("zh"), message)) {
     // 兼容非嵌套形式的国际化写法
     return i18n.global.t.call(i18n.global.locale, message);
   } else {
