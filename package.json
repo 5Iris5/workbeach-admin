@@ -2,6 +2,7 @@
   "name": "pure-admin-thin",
   "version": "6.2.0",
   "private": true,
+  "packageManager": "pnpm@10.27.0",
   "type": "module",
   "scripts": {
     "dev": "NODE_OPTIONS=--max-old-space-size=4096 vite",
