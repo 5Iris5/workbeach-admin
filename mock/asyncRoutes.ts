@@ -2,55 +2,43 @@
 import { defineFakeRoute } from "vite-plugin-fake-server/client";
 
 /**
- * roles：页面级别权限，这里模拟二种 "admin"、"common"
- * admin：管理员角色
- * common：普通角色
+ * 系统管理：包含用户管理、角色管理、菜单管理三个子菜单
+ * 子菜单暂未实现业务功能，仅挂载占位页面
  */
-const permissionRouter = {
-  path: "/permission",
+const systemRouter = {
+  path: "/system",
   meta: {
-    title: "menus.purePermission",
-    icon: "ep:lollipop",
+    title: "系统管理",
+    icon: "ep:setting",
     rank: 10
   },
   children: [
     {
-      path: "/permission/page/index",
-      name: "PermissionPage",
+      path: "/system/user",
+      component: "system/user/index",
+      name: "SystemUser",
       meta: {
-        title: "menus.purePermissionPage",
-        roles: ["admin", "common"]
+        title: "用户管理",
+        icon: "ep:user"
       }
     },
     {
-      path: "/permission/button",
+      path: "/system/role",
+      component: "system/role/index",
+      name: "SystemRole",
       meta: {
-        title: "menus.purePermissionButton",
-        roles: ["admin", "common"]
-      },
-      children: [
-        {
-          path: "/permission/button/router",
-          component: "permission/button/index",
-          name: "PermissionButtonRouter",
-          meta: {
-            title: "menus.purePermissionButtonRouter",
-            auths: [
-              "permission:btn:add",
-              "permission:btn:edit",
-              "permission:btn:delete"
-            ]
-          }
-        },
-        {
-          path: "/permission/button/login",
-          component: "permission/button/perms",
-          name: "PermissionButtonLogin",
-          meta: {
-            title: "menus.purePermissionButtonLogin"
-          }
-        }
-      ]
+        title: "角色管理",
+        icon: "ep:user-filled"
+      }
+    },
+    {
+      path: "/system/menu",
+      component: "system/menu/index",
+      name: "SystemMenu",
+      meta: {
+        title: "菜单管理",
+        icon: "ep:menu"
+      }
     }
   ]
 };
@@ -62,7 +50,7 @@ export default defineFakeRoute([
     response: () => {
       return {
         success: true,
-        data: [permissionRouter]
+        data: [systemRouter]
       };
     }
   }
