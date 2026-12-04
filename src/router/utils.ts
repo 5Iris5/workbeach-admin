@@ -6,7 +6,8 @@ import {
   createWebHashHistory
 } from "vue-router";
 import { router } from "./index";
-import { isProxy, toRaw } from "vue";
+import { isProxy, toRaw, h, defineComponent } from "vue";
+import { RouterView } from "vue-router";
 import { useTimeoutFn } from "@vueuse/core";
 import {
   isString,
@@ -23,7 +24,14 @@ import { type menuType, routerArrays } from "@/layout/types";
 import { useMultiTagsStoreHook } from "@/store/modules/multiTags";
 import { usePermissionStoreHook } from "@/store/modules/permission";
 const IFrame = () => import("@/layout/frame.vue");
-const Layout = () => import("@/layout/index.vue");
+// 目录节点透传组件：仅渲染子级 router-view。
+// 根路由 "/" 已是 Layout，目录节点若再赋 Layout 会造成布局嵌套渲染两遍（双份侧边栏/标签栏，顶部 padding 叠加出现大片空白）
+const ParentView = defineComponent({
+  name: "ParentView",
+  render() {
+    return h(RouterView);
+  }
+});
 // https://cn.vitejs.dev/guide/features.html#glob-import
 const modulesRoutes = import.meta.glob("/src/views/**/*.{vue,tsx}");
 
@@ -322,8 +330,9 @@ function addAsyncRoutes(arrRoutes: Array<RouteRecordRaw>) {
     if (v.meta?.frameSrc) {
       v.component = IFrame;
     } else if ((v.component as unknown) === "LAYOUT" || v.meta?.isDir) {
-      // 目录节点统一使用 Layout，避免按 path 误匹配到某个 views 文件
-      v.component = Layout;
+      // 目录节点统一使用 ParentView 透传（避免按 path 误匹配到某个 views 文件，
+      // 且不会像 Layout 那样嵌套在根路由 "/" 里重复渲染整套布局）
+      v.component = ParentView;
     } else {
       // 对后端传component组件路径和不传做兼容（如果后端传component组件路径，那么path可以随便写，如果不传，component组件路径会跟path保持一致）
       const index = v?.component
