@@ -1,0 +1,206 @@
+<template>
+  <div class="perm-panel">
+    <div class="perm-header">
+      <div class="perm-header-actions">
+        <el-tooltip content="保存" placement="top">
+          <el-button
+            link
+            type="primary"
+            :icon="Check"
+            :loading="saving"
+            @click="submit"
+          />
+        </el-tooltip>
+        <el-tooltip content="关闭" placement="top">
+          <el-button link :icon="Close" @click="emit('close')" />
+        </el-tooltip>
+      </div>
+      <span class="perm-title">菜单权限（{{ roleName }}）</span>
+    </div>
+
+    <el-input
+      v-model="keyword"
+      placeholder="搜索菜单权限"
+      clearable
+      :prefix-icon="Search"
+      class="mb-2"
+    />
+    <div class="perm-toolbar mb-2">
+      <el-checkbox v-model="expandAll">展开/折叠</el-checkbox>
+      <el-checkbox v-model="checkAll" @change="onCheckAllChange">
+        全选/全不选
+      </el-checkbox>
+      <el-checkbox v-model="linkage">父子联动</el-checkbox>
+    </div>
+
+    <div class="perm-tree">
+      <el-tree
+        ref="treeRef"
+        v-loading="loading"
+        :data="menuTree"
+        node-key="id"
+        show-checkbox
+        :check-strictly="!linkage"
+        :filter-node-method="filterNode"
+        :props="{ label: 'label', children: 'children' }"
+      />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, watch, nextTick, onMounted } from "vue";
+import { ElMessage, ElTooltip } from "element-plus";
+import { getMenuTree } from "@/api/system/menu";
+import { getRoleMenus, assignRoleMenus } from "@/api/system/role";
+import type { SysMenu } from "@/api/system/types";
+import Search from "~icons/ep/search";
+import Close from "~icons/ep/close";
+import Check from "~icons/ep/check";
+
+defineOptions({ name: "RolePermPanel" });
+
+const props = defineProps<{
+  roleId: number;
+  roleName: string;
+}>();
+const emit = defineEmits<{
+  (e: "close"): void;
+  (e: "saved"): void;
+}>();
+
+const loading = ref(false);
+const saving = ref(false);
+const menuTree = ref<SysMenu[]>([]);
+const treeRef = ref<any>(null);
+const keyword = ref("");
+const expandAll = ref(false);
+const checkAll = ref(false);
+const linkage = ref(true);
+
+watch(keyword, val => treeRef.value?.filter(val));
+watch(linkage, val => {
+  if (treeRef.value) treeRef.value.store.checkStrictly = !val;
+});
+watch(expandAll, val => {
+  const tree = treeRef.value;
+  if (!tree) return;
+  (tree.store._getAllNodes() || []).forEach((node: any) => {
+    node.expanded = val;
+  });
+});
+
+function filterNode(value: string, data: any) {
+  if (!value) return true;
+  return String(data.label ?? "").includes(value);
+}
+
+function onCheckAllChange(val: boolean | string | number) {
+  const tree = treeRef.value;
+  if (!tree) return;
+  if (!val) {
+    tree.setCheckedKeys([]);
+    return;
+  }
+  const keys: number[] = [];
+  const walk = (nodes: SysMenu[]) => {
+    nodes.forEach(n => {
+      keys.push(n.id);
+      if (n.children?.length) walk(n.children);
+    });
+  };
+  walk(menuTree.value);
+  tree.setCheckedKeys(keys);
+}
+
+async function submit() {
+  saving.value = true;
+  try {
+    const keys = (treeRef.value?.getCheckedKeys() || []).map(Number);
+    const res = await assignRoleMenus(props.roleId, keys);
+    ElMessage({
+      message: res.message || "保存成功",
+      type: res.success ? "success" : "error"
+    });
+    if (res.success) emit("saved");
+  } finally {
+    saving.value = false;
+  }
+}
+
+onMounted(async () => {
+  loading.value = true;
+  try {
+    const [treeRes, checkedRes] = await Promise.all([
+      getMenuTree(),
+      getRoleMenus(props.roleId)
+    ]);
+    if (treeRes.success) {
+      menuTree.value = treeRes.data;
+      await nextTick();
+      treeRef.value?.setCheckedKeys(
+        checkedRes.success ? checkedRes.data : [],
+        false
+      );
+    }
+  } finally {
+    loading.value = false;
+  }
+});
+</script>
+
+<style scoped>
+.perm-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 430px;
+  min-height: 420px;
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 0;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 6%);
+}
+
+.perm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.perm-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #303133;
+}
+
+.perm-header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.perm-header-actions :deep(.el-button) {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 18px;
+  border-radius: 4px;
+}
+
+.perm-header-actions :deep(.el-button:hover) {
+  background-color: rgb(0 0 0 / 6%);
+}
+
+.perm-toolbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.perm-tree {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+</style>

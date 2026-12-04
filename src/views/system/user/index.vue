@@ -74,15 +74,6 @@
               编辑
             </el-button>
             <el-button
-              v-perms="'system:user:assignRole'"
-              link
-              type="primary"
-              :icon="User"
-              @click="openAssign(row)"
-            >
-              分配角色
-            </el-button>
-            <el-button
               v-perms="'system:user:delete'"
               link
               type="danger"
@@ -91,6 +82,15 @@
               @click="handleDelete(row)"
             >
               删除
+            </el-button>
+            <el-button
+              v-perms="'system:user:assignRole'"
+              link
+              type="primary"
+              :icon="User"
+              @click="openAssign(row)"
+            >
+              分配角色
             </el-button>
           </template>
         </el-table-column>
@@ -358,7 +358,7 @@ onMounted(() => {
 
 .user-page :deep(.el-card) {
   border: none;
-  border-radius: 6px;
+  border-radius: 0;
   box-shadow: 0 1px 4px rgb(0 0 0 / 6%);
 }
 
