@@ -1,42 +1,47 @@
-// 根据角色动态生成路由
+// 登录：从统一数据源校验用户，并实时计算角色与按钮权限
 import { defineFakeRoute } from "vite-plugin-fake-server/client";
+import { db } from "./db";
 
 export default defineFakeRoute([
   {
     url: "/login",
     method: "post",
     response: ({ body }) => {
-      if (body.username === "admin") {
-        return {
-          success: true,
-          data: {
-            avatar: "https://avatars.githubusercontent.com/u/44761321",
-            username: "admin",
-            nickname: "小铭",
-            // 一个用户可能有多个角色
-            roles: ["admin"],
-            // 按钮级别权限
-            permissions: ["*:*:*"],
-            accessToken: "eyJhbGciOiJIUzUxMiJ9.admin",
-            refreshToken: "eyJhbGciOiJIUzUxMiJ9.adminRefresh",
-            expires: "2030/10/30 00:00:00"
-          }
-        };
-      } else {
-        return {
-          success: true,
-          data: {
-            avatar: "https://avatars.githubusercontent.com/u/52823142",
-            username: "common",
-            nickname: "小林",
-            roles: ["common"],
-            permissions: ["permission:btn:add", "permission:btn:edit"],
-            accessToken: "eyJhbGciOiJIUzUxMiJ9.common",
-            refreshToken: "eyJhbGciOiJIUzUxMiJ9.commonRefresh",
-            expires: "2030/10/30 00:00:00"
-          }
-        };
+      const user = db.findUserByUsername(body?.username || "");
+      if (!user || user.password !== body?.password || user.status !== 1) {
+        return { success: false, message: "账号或密码错误" };
       }
+      return {
+        success: true,
+        data: {
+          avatar: user.avatar,
+          username: user.username,
+          nickname: user.nickname,
+          roles: db.rolesOfUser(user),
+          permissions: db.permissionsOfUser(user),
+          accessToken: `fake-token-${user.username}`,
+          refreshToken: `fake-token-${user.username}-refresh`,
+          expires: "2030/10/30 00:00:00"
+        }
+      };
+    }
+  },
+  {
+    url: "/getUserInfo",
+    method: "get",
+    response: request => {
+      const user = db.currentUser(request.headers || {});
+      if (!user) return { success: false, message: "登录已失效" };
+      return {
+        success: true,
+        data: {
+          avatar: user.avatar,
+          username: user.username,
+          nickname: user.nickname,
+          roles: db.rolesOfUser(user),
+          permissions: db.permissionsOfUser(user)
+        }
+      };
     }
   }
 ]);

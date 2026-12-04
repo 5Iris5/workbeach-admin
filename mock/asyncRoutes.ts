@@ -1,56 +1,17 @@
-// 模拟后端动态生成路由
+// 动态路由：按当前用户角色授权的菜单生成，用户-角色-菜单链路在此闭环
 import { defineFakeRoute } from "vite-plugin-fake-server/client";
-
-/**
- * 系统管理：包含用户管理、角色管理、菜单管理三个子菜单
- * 子菜单暂未实现业务功能，仅挂载占位页面
- */
-const systemRouter = {
-  path: "/system",
-  meta: {
-    title: "系统管理",
-    icon: "ep:setting",
-    rank: 10
-  },
-  children: [
-    {
-      path: "/system/user",
-      component: "system/user/index",
-      name: "SystemUser",
-      meta: {
-        title: "用户管理",
-        icon: "ep:user"
-      }
-    },
-    {
-      path: "/system/role",
-      component: "system/role/index",
-      name: "SystemRole",
-      meta: {
-        title: "角色管理",
-        icon: "ep:user-filled"
-      }
-    },
-    {
-      path: "/system/menu",
-      component: "system/menu/index",
-      name: "SystemMenu",
-      meta: {
-        title: "菜单管理",
-        icon: "ep:menu"
-      }
-    }
-  ]
-};
+import { db } from "./db";
 
 export default defineFakeRoute([
   {
     url: "/get-async-routes",
     method: "get",
-    response: () => {
+    response: request => {
+      const user = db.currentUser(request.headers || {});
+      if (!user) return { success: true, data: [] };
       return {
         success: true,
-        data: [systemRouter]
+        data: db.buildAsyncRoutes(user)
       };
     }
   }

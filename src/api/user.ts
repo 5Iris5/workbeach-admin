@@ -34,6 +34,18 @@ export type RefreshTokenResult = {
   };
 };
 
+/** 当前用户信息（用于权限变更后刷新角色与按钮权限） */
+export type UserInfoResult = {
+  success: boolean;
+  data: {
+    avatar: string;
+    username: string;
+    nickname: string;
+    roles: Array<string>;
+    permissions: Array<string>;
+  };
+};
+
 /** 登录 */
 export const getLogin = (data?: object) => {
   return http.request<UserResult>("post", "/login", { data });
@@ -42,4 +54,9 @@ export const getLogin = (data?: object) => {
 /** 刷新`token` */
 export const refreshTokenApi = (data?: object) => {
   return http.request<RefreshTokenResult>("post", "/refresh-token", { data });
+};
+
+/** 获取当前用户信息（角色与按钮权限） */
+export const getUserInfoApi = () => {
+  return http.request<UserInfoResult>("get", "/getUserInfo");
 };
