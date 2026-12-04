@@ -42,6 +42,7 @@ export interface SysMenu {
   icon?: string;
   sort: number;
   visible: boolean;
+  keepAlive?: boolean | number;
   permission?: string;
   roles: string[];
   remark?: string;

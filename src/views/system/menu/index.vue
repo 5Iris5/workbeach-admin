@@ -169,8 +169,17 @@
         <el-form-item label="排序">
           <el-input-number v-model="form.sort" :min="0" :max="999" />
         </el-form-item>
-        <el-form-item v-if="form.type !== 'button'" label="可见">
-          <el-switch v-model="form.visible" />
+        <el-form-item v-if="form.type !== 'button'" label="菜单">
+          <el-radio-group v-model="form.visible">
+            <el-radio-button :value="true">显示</el-radio-button>
+            <el-radio-button :value="false">隐藏</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item v-if="form.type === 'menu'" label="缓存页面">
+          <el-radio-group v-model="form.keepAlive">
+            <el-radio-button :value="true">缓存</el-radio-button>
+            <el-radio-button :value="false">不缓存</el-radio-button>
+          </el-radio-group>
         </el-form-item>
         <el-form-item label="允许角色">
           <el-select
@@ -314,6 +323,7 @@ const form = reactive<{
   icon: string;
   sort: number;
   visible: boolean;
+  keepAlive: boolean;
   permission: string;
   roles: string[];
   remark: string;
@@ -328,6 +338,7 @@ const form = reactive<{
   icon: "",
   sort: 99,
   visible: true,
+  keepAlive: false,
   permission: "",
   roles: [],
   remark: ""
@@ -348,6 +359,7 @@ function openAdd(parentId = 0) {
     icon: "",
     sort: 99,
     visible: true,
+    keepAlive: false,
     permission: "",
     roles: [],
     remark: ""
@@ -368,6 +380,7 @@ function openEdit(row: SysMenu) {
     icon: row.icon || "",
     sort: row.sort,
     visible: row.visible,
+    keepAlive: !!row.keepAlive,
     permission: row.permission || "",
     roles: [...(row.roles || [])],
     remark: row.remark || ""
@@ -393,6 +406,7 @@ async function submitForm() {
     payload.name = form.name;
     payload.component = form.component;
     payload.icon = form.icon;
+    payload.keepAlive = form.keepAlive;
   } else if (form.type === "dir") {
     payload.path = form.path;
     payload.icon = form.icon;
