@@ -140,6 +140,50 @@ function seed(state: DbState) {
     });
   });
 
+  // 功能目录及子菜单（追加在按钮之后，避免影响已有菜单 id 及测试角色 menuIds）
+  const featureDirId = state.nextMenuId++;
+  state.menus.push(
+    {
+      id: featureDirId,
+      parentId: 0,
+      type: "dir",
+      title: "功能",
+      path: "/feature",
+      icon: "ep:grid",
+      sort: 5,
+      visible: true,
+      roles: []
+    },
+    {
+      id: state.nextMenuId++,
+      parentId: featureDirId,
+      type: "menu",
+      title: "地图",
+      name: "FeatureMap",
+      path: "/feature/map",
+      component: "feature/map/index",
+      icon: "ep:map-location",
+      sort: 1,
+      visible: true,
+      roles: [],
+      remark: "地图功能演示页"
+    },
+    {
+      id: state.nextMenuId++,
+      parentId: featureDirId,
+      type: "menu",
+      title: "模板配置",
+      name: "FeatureTemplate",
+      path: "/feature/template",
+      component: "feature/template/index",
+      icon: "ep:document",
+      sort: 2,
+      visible: true,
+      roles: [],
+      remark: "模板配置页"
+    }
+  );
+
   state.roles = [
     {
       id: state.nextRoleId++,
@@ -375,7 +419,9 @@ export function buildMenuTree(): any[] {
 export const componentOptions = [
   { value: "system/user/index", label: "用户管理页" },
   { value: "system/role/index", label: "角色管理页" },
-  { value: "system/menu/index", label: "菜单管理页" }
+  { value: "system/menu/index", label: "菜单管理页" },
+  { value: "feature/map/index", label: "地图页" },
+  { value: "feature/template/index", label: "模板配置页" }
 ];
 
 function collectChildrenIds(id: number): number[] {
