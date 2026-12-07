@@ -217,7 +217,7 @@ function seed(state: DbState) {
       id: state.nextUserId++,
       username: "admin",
       nickname: "IrisLong",
-      avatar: "https://avatars.githubusercontent.com/u/44761321",
+      avatar: "",
       password: "admin123",
       status: 1,
       roleIds: [1],
