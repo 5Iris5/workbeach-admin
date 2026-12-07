@@ -203,7 +203,7 @@ function seed(state: DbState) {
     },
     {
       id: state.nextRoleId++,
-      code: "common",
+      code: "guester",
       name: "普通用户",
       remark: "无任何系统管理权限",
       status: 1,
@@ -216,7 +216,7 @@ function seed(state: DbState) {
     {
       id: state.nextUserId++,
       username: "admin",
-      nickname: "小铭",
+      nickname: "IrisLong",
       avatar: "https://avatars.githubusercontent.com/u/44761321",
       password: "admin123",
       status: 1,
@@ -225,7 +225,7 @@ function seed(state: DbState) {
     },
     {
       id: state.nextUserId++,
-      username: "common",
+      username: "guester",
       nickname: "小林",
       avatar: "https://avatars.githubusercontent.com/u/52823142",
       password: "admin123",

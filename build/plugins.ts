@@ -53,7 +53,18 @@ export function getPluginsList(
       enableProd: true
     }),
     // svg组件化支持
-    svgLoader(),
+    // 关闭 svgo 默认的 removeViewBox，否则 svg 的 viewBox 被移除后，
+    // 通过 ?component 引入的图标会被 CSS 宽高裁剪成局部空白
+    svgLoader({
+      svgoConfig: {
+        plugins: [
+          {
+            name: "preset-default",
+            params: { overrides: { removeViewBox: false } }
+          }
+        ]
+      }
+    }),
     // 自动按需加载图标
     Icons({
       compiler: "vue3",

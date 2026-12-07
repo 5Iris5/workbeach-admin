@@ -2,7 +2,7 @@ import { storeToRefs } from "pinia";
 import { getConfig } from "@/config";
 import { useRouter } from "vue-router";
 import { emitter } from "@/utils/mitt";
-import Avatar from "@/assets/user.jpg";
+import Avatar from "@/assets/user.png";
 import { getTopMenu } from "@/router/utils";
 import { useFullscreen } from "@vueuse/core";
 import type { routeMetaType } from "../types";
@@ -140,7 +140,9 @@ export function useNav() {
 
   /** 获取`logo` */
   function getLogo() {
-    return new URL("/logo.svg", import.meta.url).href;
+    // 注意：不要用 `new URL("/logo.svg", import.meta.url)`，
+    // Vite 会在编译时把 public 资源内联成 data URI 并缓存，导致替换 logo.svg 后页面不更新
+    return `${import.meta.env.VITE_PUBLIC_PATH}logo.svg`;
   }
 
   return {
