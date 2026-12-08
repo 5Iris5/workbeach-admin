@@ -18,7 +18,7 @@
     <div v-loading="loading" class="timeline-wrap">
       <el-empty
         v-if="!loading && releases.length === 0"
-        description="暂无发布记录，在 GitHub 发布 Release 后自动展示"
+        :description="emptyText"
         :image-size="80"
       />
       <el-timeline v-else class="release-timeline">
@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts" name="ReleaseTimeline">
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
 import dayjs from "dayjs";
 import Bell from "~icons/ep/bell";
 
@@ -58,13 +58,35 @@ interface ReleaseItem {
 const releaseUrl = "https://github.com/5Iris5/workbeach-admin/releases";
 const releases = ref<ReleaseItem[]>([]);
 const loading = ref(true);
+const failed = ref(false);
+
+const emptyText = computed(() =>
+  failed.value
+    ? "GitHub 接口暂时不可用（可能是匿名请求配额已用完，每小时刷新），稍后重试"
+    : "暂无发布记录，在 GitHub 发布 Release 后自动展示"
+);
+
+// GitHub 匿名接口限流 60 次/小时/IP，用 sessionStorage 缓存 30 分钟减少消耗
+const CACHE_KEY = "release-timeline-cache";
+const CACHE_TTL = 30 * 60 * 1000;
 
 const fetchReleases = async () => {
   try {
+    const cached = sessionStorage.getItem(CACHE_KEY);
+    if (cached) {
+      const { data, ts } = JSON.parse(cached);
+      if (Date.now() - ts < CACHE_TTL) {
+        releases.value = data;
+        return;
+      }
+    }
     const res = await fetch(
       "https://api.github.com/repos/5Iris5/workbeach-admin/releases?per_page=10"
     );
-    if (!res.ok) return;
+    if (!res.ok) {
+      failed.value = true;
+      return;
+    }
     const data = await res.json();
     releases.value = (Array.isArray(data) ? data : []).map(item => ({
       id: item.id,
@@ -75,8 +97,13 @@ const fetchReleases = async () => {
         ? dayjs(item.published_at).format("YYYY-MM-DD HH:mm")
         : "-"
     }));
+    sessionStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify({ data: releases.value, ts: Date.now() })
+    );
   } catch {
     // 网络异常时展示空状态
+    failed.value = true;
   } finally {
     loading.value = false;
   }

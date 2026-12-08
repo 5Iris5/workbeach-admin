@@ -1112,7 +1112,7 @@ function isDraggingItem(id: string) {
     padding: 16px 12px;
     overflow-y: auto;
     background: #fff;
-    border-radius: 8px;
+    // border-radius: 8px;
 
     .panel-title {
       margin-bottom: 12px;
@@ -1169,7 +1169,7 @@ function isDraggingItem(id: string) {
     padding: 16px;
     overflow-y: auto;
     background: #fff;
-    border-radius: 8px;
+    // border-radius: 8px;
 
     // 模板组内置子控件的展示样式（浅色容器 + label 左 / tips 右 行式布局）
     .group-body {
@@ -1423,7 +1423,7 @@ function isDraggingItem(id: string) {
     width: 23.5%;
     overflow: hidden;
     background: #fff;
-    border-radius: 8px;
+    // border-radius: 8px;
 
     .config-header {
       display: flex;
