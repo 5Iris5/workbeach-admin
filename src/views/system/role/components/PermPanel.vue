@@ -2,7 +2,7 @@
   <div class="perm-panel">
     <div class="perm-header">
       <div class="perm-header-actions">
-        <el-tooltip content="保存" placement="top">
+        <el-tooltip :content="t('common.save')" placement="top">
           <el-button
             link
             type="primary"
@@ -11,26 +11,32 @@
             @click="submit"
           />
         </el-tooltip>
-        <el-tooltip content="关闭" placement="top">
+        <el-tooltip :content="t('common.close')" placement="top">
           <el-button link :icon="Close" @click="emit('close')" />
         </el-tooltip>
       </div>
-      <span class="perm-title">菜单权限（{{ roleName }}）</span>
+      <span class="perm-title">
+        {{ t("system.role.permPanel.title", { name: roleName }) }}
+      </span>
     </div>
 
     <el-input
       v-model="keyword"
-      placeholder="搜索菜单权限"
+      :placeholder="t('system.role.permPanel.searchPlaceholder')"
       clearable
       :prefix-icon="Search"
       class="mb-2"
     />
     <div class="perm-toolbar mb-2">
-      <el-checkbox v-model="expandAll">展开/折叠</el-checkbox>
-      <el-checkbox v-model="checkAll" @change="onCheckAllChange">
-        全选/全不选
+      <el-checkbox v-model="expandAll">
+        {{ t("system.role.permPanel.expandCollapse") }}
       </el-checkbox>
-      <el-checkbox v-model="linkage">父子联动</el-checkbox>
+      <el-checkbox v-model="checkAll" @change="onCheckAllChange">
+        {{ t("system.role.permPanel.checkAllLabel") }}
+      </el-checkbox>
+      <el-checkbox v-model="linkage">
+        {{ t("system.role.permPanel.linkage") }}
+      </el-checkbox>
     </div>
 
     <div class="perm-tree">
@@ -50,6 +56,7 @@
 
 <script setup lang="ts">
 import { ref, watch, nextTick, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import { ElMessage, ElTooltip } from "element-plus";
 import { getMenuTree } from "@/api/system/menu";
 import { getRoleMenus, assignRoleMenus } from "@/api/system/role";
@@ -59,6 +66,8 @@ import Close from "~icons/ep/close";
 import Check from "~icons/ep/check";
 
 defineOptions({ name: "RolePermPanel" });
+
+const { t } = useI18n();
 
 const props = defineProps<{
   roleId: number;
@@ -90,12 +99,12 @@ watch(expandAll, val => {
   });
 });
 
-function filterNode(value: string, data: any) {
+const filterNode = (value: string, data: any) => {
   if (!value) return true;
   return String(data.label ?? "").includes(value);
-}
+};
 
-function onCheckAllChange(val: boolean | string | number) {
+const onCheckAllChange = (val: boolean | string | number) => {
   const tree = treeRef.value;
   if (!tree) return;
   if (!val) {
@@ -111,22 +120,22 @@ function onCheckAllChange(val: boolean | string | number) {
   };
   walk(menuTree.value);
   tree.setCheckedKeys(keys);
-}
+};
 
-async function submit() {
+const submit = async () => {
   saving.value = true;
   try {
     const keys = (treeRef.value?.getCheckedKeys() || []).map(Number);
     const res = await assignRoleMenus(props.roleId, keys);
     ElMessage({
-      message: res.message || "保存成功",
+      message: res.message || t("common.saveSuccess"),
       type: res.success ? "success" : "error"
     });
     if (res.success) emit("saved");
   } finally {
     saving.value = false;
   }
-}
+};
 
 onMounted(async () => {
   loading.value = true;
@@ -194,7 +203,8 @@ onMounted(async () => {
 
 .perm-toolbar {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   align-items: center;
 }
 

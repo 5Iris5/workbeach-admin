@@ -2,7 +2,7 @@
   <el-card shadow="never" class="github-card">
     <template #header>
       <div class="card-header">
-        <span class="header-title">GitHub 项目信息</span>
+        <span class="header-title">{{ t("welcome.githubTitle") }}</span>
         <el-link
           type="primary"
           :href="repo.homepage"
@@ -10,7 +10,7 @@
           :underline="false"
         >
           <el-icon class="mr-1"><Link /></el-icon>
-          前往仓库
+          {{ t("welcome.goRepo") }}
         </el-link>
       </div>
     </template>
@@ -51,15 +51,15 @@
 
       <div class="meta-list">
         <div class="meta-item">
-          <span class="meta-label">默认分支</span>
+          <span class="meta-label">{{ t("welcome.defaultBranch") }}</span>
           <el-tag size="small">{{ repo.branch }}</el-tag>
         </div>
         <div class="meta-item">
-          <span class="meta-label">开源协议</span>
+          <span class="meta-label">{{ t("welcome.license") }}</span>
           <span>{{ repo.license }}</span>
         </div>
         <div class="meta-item">
-          <span class="meta-label">最近推送</span>
+          <span class="meta-label">{{ t("welcome.lastPush") }}</span>
           <span>{{ repo.pushedAt }}</span>
         </div>
       </div>
@@ -69,6 +69,7 @@
 
 <script setup lang="ts" name="GithubCard">
 import { reactive, ref, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import dayjs from "dayjs";
 import Link from "~icons/ep/link";
 import Platform from "~icons/ep/platform";
@@ -77,12 +78,14 @@ import Share from "~icons/ep/share";
 import View from "~icons/ep/view";
 import ChatDotRound from "~icons/ep/chat-dot-round";
 
+const { t } = useI18n();
+
 // 请求失败时的兜底数据，保证卡片不空白
 const repo = reactive({
   fullName: "5Iris5/workbeach-admin",
   htmlUrl: "https://github.com/5Iris5/workbeach-admin",
   homepage: "https://github.com/5Iris5/workbeach-admin/tree/dev",
-  description: "后台管理系统（个人提炼版）",
+  description: t("welcome.repoDesc"),
   stars: 0,
   forks: 0,
   watchers: 0,
@@ -107,7 +110,7 @@ const fetchRepo = async () => {
     repo.fullName = data.full_name;
     repo.htmlUrl = data.html_url;
     repo.homepage = data.homepage;
-    repo.description = data.description || "-";
+    repo.description = data.description || t("welcome.repoDesc");
     repo.stars = data.stargazers_count;
     repo.forks = data.forks_count;
     repo.watchers = data.watchers_count;

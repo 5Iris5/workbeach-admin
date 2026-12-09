@@ -1,0 +1,22 @@
+user:
+  title: User Management
+  labelWidth: 110px
+  searchLabel: Username/Nickname
+  addUser: Add User
+  editUser: Edit User
+  assignRole: Assign Roles
+  assignRoleTitle: Assign Roles
+  username: Username
+  nickname: Nickname
+  password: Password
+  userNickname: Nickname
+  roleList: Role
+  createdAt: Created At
+  loginAccount: Login account
+  displayName: Display name
+  pwdKeepTip: Leave empty to keep unchanged
+  pwdDefaultTip: Default admin123
+  selectRole: Please select roles
+  usernameRule: Please enter the username
+  nicknameRule: Please enter the nickname
+  deleteConfirm: 'Delete user "{name}"?'

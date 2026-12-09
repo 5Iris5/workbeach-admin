@@ -2,19 +2,21 @@
   <div class="role-page">
     <el-card shadow="never" class="search-card mb-2">
       <el-form inline>
-        <el-form-item label="角色名称/标识">
+        <el-form-item :label="t('system.role.searchLabel')">
           <el-input
             v-model="query.name"
-            placeholder="请输入"
+            :placeholder="t('common.pleaseEnter')"
             clearable
             @keyup.enter="loadData"
           />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :icon="Search" @click="loadData">
-            查询
+            {{ t("common.query") }}
           </el-button>
-          <el-button :icon="RefreshLeft" @click="resetQuery">重置</el-button>
+          <el-button :icon="RefreshLeft" @click="resetQuery">
+            {{ t("common.reset") }}
+          </el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -22,14 +24,14 @@
     <div class="role-layout">
       <el-card shadow="never" class="table-card">
         <div class="table-header">
-          <span class="table-title">角色管理</span>
+          <span class="table-title">{{ t("system.role.title") }}</span>
           <el-button
             v-perms="'system:role:add'"
             type="primary"
             :icon="Plus"
             @click="openAdd"
           >
-            新增角色
+            {{ t("system.role.addRole") }}
           </el-button>
         </div>
 
@@ -40,20 +42,38 @@
           style="width: 100%"
         >
           <el-table-column prop="id" label="ID" width="70" />
-          <el-table-column prop="code" label="角色标识" min-width="120" />
-          <el-table-column prop="name" label="角色名称" min-width="140" />
-          <el-table-column prop="remark" label="备注" min-width="200" />
-          <el-table-column label="状态" width="100">
+          <el-table-column
+            prop="code"
+            :label="t('system.role.code')"
+            min-width="120"
+          />
+          <el-table-column
+            prop="name"
+            :label="t('system.role.name')"
+            min-width="140"
+          />
+          <el-table-column
+            prop="remark"
+            :label="t('common.remark')"
+            min-width="200"
+          />
+          <el-table-column :label="t('common.status')" width="100">
             <template #default="{ row }">
               <el-tag
                 :type="row.status === 1 ? 'success' : 'info'"
                 size="small"
               >
-                {{ row.status === 1 ? "启用" : "禁用" }}
+                {{
+                  row.status === 1 ? t("common.enabled") : t("common.disabled")
+                }}
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="240" fixed="right">
+          <el-table-column
+            :label="t('common.actions')"
+            width="360"
+            fixed="right"
+          >
             <template #default="{ row }">
               <el-button
                 v-perms="'system:role:edit'"
@@ -63,7 +83,7 @@
                 :disabled="row.id === 1"
                 @click="openEdit(row)"
               >
-                编辑
+                {{ t("common.edit") }}
               </el-button>
               <el-button
                 v-perms="'system:role:delete'"
@@ -73,7 +93,7 @@
                 :disabled="row.id === 1"
                 @click="handleDelete(row)"
               >
-                删除
+                {{ t("common.delete") }}
               </el-button>
               <el-button
                 link
@@ -82,7 +102,7 @@
                 :disabled="row.id === 1"
                 @click="openPerm(row)"
               >
-                分配权限
+                {{ t("system.role.assignPerm") }}
               </el-button>
             </template>
           </el-table-column>
@@ -113,21 +133,29 @@
     </div>
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="480px">
-      <el-form ref="formRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="角色标识" prop="code">
+      <el-form
+        ref="formRef"
+        :model="form"
+        :rules="rules"
+        :label-width="t('system.role.labelWidth')"
+      >
+        <el-form-item :label="t('system.role.code')" prop="code">
           <el-input
             v-model="form.code"
             :disabled="!!form.id"
-            placeholder="如 admin"
+            :placeholder="t('system.role.codePlaceholder')"
           />
         </el-form-item>
-        <el-form-item label="角色名称" prop="name">
-          <el-input v-model="form.name" placeholder="如 超级管理员" />
+        <el-form-item :label="t('system.role.name')" prop="name">
+          <el-input
+            v-model="form.name"
+            :placeholder="t('system.role.namePlaceholder')"
+          />
         </el-form-item>
-        <el-form-item label="备注">
+        <el-form-item :label="t('common.remark')">
           <el-input v-model="form.remark" type="textarea" :rows="2" />
         </el-form-item>
-        <el-form-item label="状态">
+        <el-form-item :label="t('common.status')">
           <el-switch
             v-model="form.status"
             :active-value="1"
@@ -136,15 +164,20 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="submitForm">确定</el-button>
+        <el-button @click="dialogVisible = false">
+          {{ t("common.cancel") }}
+        </el-button>
+        <el-button type="primary" @click="submitForm">
+          {{ t("common.confirm") }}
+        </el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts" name="SystemRole">
-import { ref, reactive, onMounted } from "vue";
+import { ref, reactive, computed, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import { ElMessage, ElMessageBox, type FormInstance } from "element-plus";
 import { getRolePage, addRole, editRole, deleteRole } from "@/api/system/role";
 import type { SysRole } from "@/api/system/types";
@@ -157,12 +190,14 @@ import EditPen from "~icons/ep/edit-pen";
 import Key from "~icons/ep/key";
 import Delete from "~icons/ep/delete";
 
+const { t } = useI18n();
+
 const loading = ref(false);
 const tableData = ref<SysRole[]>([]);
 const total = ref(0);
 const query = reactive({ pageNum: 1, pageSize: 10, name: "" });
 
-async function loadData() {
+const loadData = async () => {
   loading.value = true;
   try {
     const res = await getRolePage(query);
@@ -173,16 +208,15 @@ async function loadData() {
   } finally {
     loading.value = false;
   }
-}
+};
 
-function resetQuery() {
+const resetQuery = () => {
   query.name = "";
   query.pageNum = 1;
   loadData();
-}
+};
 
 const dialogVisible = ref(false);
-const dialogTitle = ref("新增角色");
 const formRef = ref<FormInstance>();
 const form = reactive({
   id: undefined as number | undefined,
@@ -191,12 +225,19 @@ const form = reactive({
   remark: "",
   status: 1
 });
-const rules = {
-  code: [{ required: true, message: "请输入角色标识", trigger: "blur" }],
-  name: [{ required: true, message: "请输入角色名称", trigger: "blur" }]
-};
+const dialogTitle = computed(() =>
+  form.id ? t("system.role.editRole") : t("system.role.addRole")
+);
+const rules = computed(() => ({
+  code: [
+    { required: true, message: t("system.role.codeRule"), trigger: "blur" }
+  ],
+  name: [
+    { required: true, message: t("system.role.nameRule"), trigger: "blur" }
+  ]
+}));
 
-function openAdd() {
+const openAdd = () => {
   Object.assign(form, {
     id: undefined,
     code: "",
@@ -204,11 +245,10 @@ function openAdd() {
     remark: "",
     status: 1
   });
-  dialogTitle.value = "新增角色";
   dialogVisible.value = true;
-}
+};
 
-function openEdit(row: SysRole) {
+const openEdit = (row: SysRole) => {
   Object.assign(form, {
     id: row.id,
     code: row.code,
@@ -216,54 +256,57 @@ function openEdit(row: SysRole) {
     remark: row.remark,
     status: row.status
   });
-  dialogTitle.value = "编辑角色";
   dialogVisible.value = true;
-}
+};
 
-async function submitForm() {
+const submitForm = async () => {
   await formRef.value?.validate();
   const payload = { ...form };
   const res = form.id ? await editRole(payload) : await addRole(payload);
   ElMessage({
-    message: res.message || "操作成功",
+    message: res.message || t("common.operationSuccess"),
     type: res.success ? "success" : "error"
   });
   if (res.success) {
     dialogVisible.value = false;
     loadData();
   }
-}
+};
 
-async function handleDelete(row: SysRole) {
-  await ElMessageBox.confirm(`确认删除角色「${row.name}」？`, "提示", {
-    type: "warning"
-  });
+const handleDelete = async (row: SysRole) => {
+  await ElMessageBox.confirm(
+    t("system.role.deleteConfirm", { name: row.name }),
+    t("common.tip"),
+    {
+      type: "warning"
+    }
+  );
   const res = await deleteRole(row.id);
   ElMessage({
-    message: res.message || "删除成功",
+    message: res.message || t("common.deleteSuccess"),
     type: res.success ? "success" : "error"
   });
   if (res.success) {
     loadData();
     await refreshAuthAndRoutes();
   }
-}
+};
 
 const permVisible = ref(false);
 const permRoleId = ref(0);
 const permRoleName = ref("");
 
-function openPerm(row: SysRole) {
+const openPerm = (row: SysRole) => {
   permRoleId.value = row.id;
   permRoleName.value = row.name;
   permVisible.value = true;
-}
+};
 
-function handlePermSaved() {
+const handlePermSaved = () => {
   permVisible.value = false;
   loadData();
   refreshAuthAndRoutes();
-}
+};
 
 onMounted(loadData);
 </script>

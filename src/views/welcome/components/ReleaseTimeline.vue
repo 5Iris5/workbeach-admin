@@ -2,7 +2,7 @@
   <el-card shadow="never" class="release-card">
     <template #header>
       <div class="card-header">
-        <span class="header-title">版本日志</span>
+        <span class="header-title">{{ t("welcome.releaseTitle") }}</span>
         <el-link
           type="primary"
           :href="releaseUrl"
@@ -10,7 +10,7 @@
           :underline="false"
         >
           <el-icon class="mr-1"><Bell /></el-icon>
-          全部版本
+          {{ t("welcome.allReleases") }}
         </el-link>
       </div>
     </template>
@@ -44,8 +44,11 @@
 
 <script setup lang="ts" name="ReleaseTimeline">
 import { ref, computed, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import dayjs from "dayjs";
 import Bell from "~icons/ep/bell";
+
+const { t } = useI18n();
 
 interface ReleaseItem {
   id: number;
@@ -61,9 +64,7 @@ const loading = ref(true);
 const failed = ref(false);
 
 const emptyText = computed(() =>
-  failed.value
-    ? "GitHub 接口暂时不可用（可能是匿名请求配额已用完，每小时刷新），稍后重试"
-    : "暂无发布记录，在 GitHub 发布 Release 后自动展示"
+  failed.value ? t("welcome.releaseFailed") : t("welcome.releaseEmpty")
 );
 
 // GitHub 匿名接口限流 60 次/小时/IP，用 sessionStorage 缓存 30 分钟减少消耗

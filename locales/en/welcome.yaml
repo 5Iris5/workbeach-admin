@@ -1,0 +1,13 @@
+welcome:
+  greeting: Good morning, keep it up 👋
+  fallbackQuote: Finish what matters, and leave the rest to time.
+  releaseTitle: Release Notes
+  allReleases: All Releases
+  releaseEmpty: No releases yet. They will appear automatically after a Release is published on GitHub
+  releaseFailed: GitHub API is temporarily unavailable (the anonymous request quota may be exhausted, refreshed hourly). Please try again later
+  githubTitle: GitHub Project Info
+  goRepo: Go to Repository
+  defaultBranch: Default Branch
+  license: License
+  lastPush: Last Push
+  repoDesc: Admin management system (personal distilled edition)

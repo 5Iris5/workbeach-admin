@@ -2,19 +2,21 @@
   <div class="menu-page">
     <el-card shadow="never" class="search-card mb-2">
       <el-form inline>
-        <el-form-item label="菜单名称">
+        <el-form-item :label="t('system.menu.searchLabel')">
           <el-input
             v-model="query.title"
-            placeholder="请输入"
+            :placeholder="t('common.pleaseEnter')"
             clearable
             @keyup.enter="loadData"
           />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :icon="Search" @click="loadData">
-            查询
+            {{ t("common.query") }}
           </el-button>
-          <el-button :icon="RefreshLeft" @click="resetQuery">重置</el-button>
+          <el-button :icon="RefreshLeft" @click="resetQuery">
+            {{ t("common.reset") }}
+          </el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -22,10 +24,8 @@
     <el-card shadow="never" class="table-card">
       <div class="table-header">
         <div class="table-header-left">
-          <span class="table-title">菜单管理</span>
-          <span class="table-tip"
-            >菜单类型分为目录、菜单和按钮权限；按钮权限勾选后由角色分配</span
-          >
+          <span class="table-title">{{ t("system.menu.title") }}</span>
+          <span class="table-tip">{{ t("system.menu.tip") }}</span>
         </div>
         <el-button
           v-perms="'system:menu:add'"
@@ -33,7 +33,7 @@
           :icon="Plus"
           @click="openAdd()"
         >
-          新增菜单
+          {{ t("system.menu.addMenu") }}
         </el-button>
       </div>
 
@@ -45,8 +45,12 @@
         :tree-props="{ children: 'children' }"
         style="width: 100%"
       >
-        <el-table-column prop="title" label="菜单标题" min-width="200" />
-        <el-table-column label="类型" width="110">
+        <el-table-column
+          prop="title"
+          :label="t('system.menu.titleLabel')"
+          min-width="200"
+        />
+        <el-table-column :label="t('system.menu.type')" width="110">
           <template #default="{ row }">
             <el-tag
               size="small"
@@ -60,19 +64,35 @@
             >
               {{
                 row.type === "dir"
-                  ? "目录"
+                  ? t("system.menu.dir")
                   : row.type === "button"
-                    ? "按钮"
-                    : "菜单"
+                    ? t("system.menu.button")
+                    : t("system.menu.menu")
               }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="path" label="路径" min-width="150" />
-        <el-table-column prop="component" label="组件" min-width="160" />
-        <el-table-column prop="permission" label="权限标识" min-width="170" />
-        <el-table-column prop="sort" label="排序" width="80" />
-        <el-table-column label="操作" width="230" fixed="right">
+        <el-table-column
+          prop="path"
+          :label="t('system.menu.path')"
+          min-width="150"
+        />
+        <el-table-column
+          prop="component"
+          :label="t('system.menu.component')"
+          min-width="160"
+        />
+        <el-table-column
+          prop="permission"
+          :label="t('system.menu.permission')"
+          min-width="170"
+        />
+        <el-table-column
+          prop="sort"
+          :label="t('system.menu.sort')"
+          width="80"
+        />
+        <el-table-column :label="t('common.actions')" width="230" fixed="right">
           <template #default="{ row }">
             <el-button
               v-perms="'system:menu:add'"
@@ -81,7 +101,7 @@
               :icon="Plus"
               @click="openAdd(row.id)"
             >
-              新增
+              {{ t("common.add") }}
             </el-button>
             <el-button
               v-perms="'system:menu:edit'"
@@ -90,7 +110,7 @@
               :icon="EditPen"
               @click="openEdit(row)"
             >
-              编辑
+              {{ t("common.edit") }}
             </el-button>
             <el-button
               v-perms="'system:menu:delete'"
@@ -99,7 +119,7 @@
               :icon="Delete"
               @click="handleDelete(row)"
             >
-              删除
+              {{ t("common.delete") }}
             </el-button>
           </template>
         </el-table-column>
@@ -107,21 +127,32 @@
     </el-card>
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="560px">
-      <el-form ref="formRef" :model="form" :rules="rules" label-width="90px">
-        <el-form-item label="类型">
+      <el-form
+        ref="formRef"
+        :model="form"
+        :rules="rules"
+        :label-width="t('system.menu.labelWidth')"
+      >
+        <el-form-item :label="t('system.menu.type')">
           <el-radio-group v-model="form.type">
-            <el-radio-button value="dir">目录</el-radio-button>
-            <el-radio-button value="menu">菜单</el-radio-button>
-            <el-radio-button value="button">按钮</el-radio-button>
+            <el-radio-button value="dir">
+              {{ t("system.menu.dir") }}
+            </el-radio-button>
+            <el-radio-button value="menu">
+              {{ t("system.menu.menu") }}
+            </el-radio-button>
+            <el-radio-button value="button">
+              {{ t("system.menu.button") }}
+            </el-radio-button>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="上级菜单">
+        <el-form-item :label="t('system.menu.parentMenu')">
           <el-select
             v-model="form.parentId"
-            placeholder="根目录"
+            :placeholder="t('system.menu.rootDir')"
             style="width: 100%"
           >
-            <el-option :value="0" label="根目录" />
+            <el-option :value="0" :label="t('system.menu.rootDir')" />
             <el-option
               v-for="item in parentOptions"
               :key="item.value"
@@ -130,25 +161,37 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" placeholder="菜单显示名称" />
+        <el-form-item :label="t('system.menu.titleLabel')" prop="title">
+          <el-input
+            v-model="form.title"
+            :placeholder="t('system.menu.titlePlaceholder')"
+          />
         </el-form-item>
         <template v-if="form.type !== 'button'">
-          <el-form-item label="路由路径">
-            <el-input v-model="form.path" placeholder="如 /system/user" />
+          <el-form-item :label="t('system.menu.routePath')">
+            <el-input
+              v-model="form.path"
+              :placeholder="t('system.menu.pathPlaceholder')"
+            />
           </el-form-item>
-          <el-form-item label="图标">
-            <el-input v-model="form.icon" placeholder="如 ep:user" />
+          <el-form-item :label="t('system.menu.icon')">
+            <el-input
+              v-model="form.icon"
+              :placeholder="t('system.menu.iconPlaceholder')"
+            />
           </el-form-item>
         </template>
         <template v-if="form.type === 'menu'">
-          <el-form-item label="路由名称">
-            <el-input v-model="form.name" placeholder="如 SystemUser" />
+          <el-form-item :label="t('system.menu.routeName')">
+            <el-input
+              v-model="form.name"
+              :placeholder="t('system.menu.namePlaceholder')"
+            />
           </el-form-item>
-          <el-form-item label="前端组件">
+          <el-form-item :label="t('system.menu.component')">
             <el-select
               v-model="form.component"
-              placeholder="请选择已存在的页面"
+              :placeholder="t('system.menu.componentPlaceholder')"
               style="width: 100%"
             >
               <el-option
@@ -160,32 +203,49 @@
             </el-select>
           </el-form-item>
         </template>
-        <el-form-item v-if="form.type === 'button'" label="权限标识">
+        <el-form-item
+          v-if="form.type === 'button'"
+          :label="t('system.menu.permission')"
+        >
           <el-input
             v-model="form.permission"
-            placeholder="如 system:user:add"
+            :placeholder="t('system.menu.permissionPlaceholder')"
           />
         </el-form-item>
-        <el-form-item label="排序">
+        <el-form-item :label="t('system.menu.sort')">
           <el-input-number v-model="form.sort" :min="0" :max="999" />
         </el-form-item>
-        <el-form-item v-if="form.type !== 'button'" label="菜单">
+        <el-form-item
+          v-if="form.type !== 'button'"
+          :label="t('system.menu.visibleLabel')"
+        >
           <el-radio-group v-model="form.visible">
-            <el-radio-button :value="true">显示</el-radio-button>
-            <el-radio-button :value="false">隐藏</el-radio-button>
+            <el-radio-button :value="true">
+              {{ t("system.menu.show") }}
+            </el-radio-button>
+            <el-radio-button :value="false">
+              {{ t("system.menu.hide") }}
+            </el-radio-button>
           </el-radio-group>
         </el-form-item>
-        <el-form-item v-if="form.type === 'menu'" label="缓存页面">
+        <el-form-item
+          v-if="form.type === 'menu'"
+          :label="t('system.menu.keepAliveLabel')"
+        >
           <el-radio-group v-model="form.keepAlive">
-            <el-radio-button :value="true">缓存</el-radio-button>
-            <el-radio-button :value="false">不缓存</el-radio-button>
+            <el-radio-button :value="true">
+              {{ t("system.menu.cache") }}
+            </el-radio-button>
+            <el-radio-button :value="false">
+              {{ t("system.menu.noCache") }}
+            </el-radio-button>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="允许角色">
+        <el-form-item :label="t('system.menu.allowRoles')">
           <el-select
             v-model="form.roles"
             multiple
-            placeholder="不选表示所有角色可见"
+            :placeholder="t('system.menu.rolesPlaceholder')"
             style="width: 100%"
           >
             <el-option
@@ -196,13 +256,17 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="备注">
+        <el-form-item :label="t('common.remark')">
           <el-input v-model="form.remark" type="textarea" :rows="2" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="submitForm">确定</el-button>
+        <el-button @click="dialogVisible = false">
+          {{ t("common.cancel") }}
+        </el-button>
+        <el-button type="primary" @click="submitForm">
+          {{ t("common.confirm") }}
+        </el-button>
       </template>
     </el-dialog>
   </div>
@@ -210,6 +274,7 @@
 
 <script setup lang="ts" name="SystemMenu">
 import { ref, reactive, computed, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import { ElMessage, ElMessageBox, type FormInstance } from "element-plus";
 import {
   getMenuTree,
@@ -227,6 +292,8 @@ import RefreshLeft from "~icons/ep/refresh-left";
 import Plus from "~icons/ep/plus";
 import EditPen from "~icons/ep/edit-pen";
 import Delete from "~icons/ep/delete";
+
+const { t } = useI18n();
 
 const loading = ref(false);
 const menuTree = ref<SysMenu[]>([]);
@@ -252,7 +319,7 @@ const filteredMenuTree = computed(() => {
   return walk(menuTree.value);
 });
 
-async function loadData() {
+const loadData = async () => {
   loading.value = true;
   try {
     const [treeRes, componentRes, roleRes] = await Promise.all([
@@ -266,17 +333,17 @@ async function loadData() {
   } finally {
     loading.value = false;
   }
-}
+};
 
-function resetQuery() {
+const resetQuery = () => {
   query.title = "";
   loadData();
-}
+};
 
-function flatten(
+const flatten = (
   tree: SysMenu[],
   level = 0
-): { value: number; label: string }[] {
+): { value: number; label: string }[] => {
   const result: { value: number; label: string }[] = [];
   tree.forEach(item => {
     result.push({
@@ -287,30 +354,29 @@ function flatten(
       result.push(...flatten(item.children, level + 1));
   });
   return result;
-}
+};
 
-function descendantIds(menu: SysMenu): number[] {
+const descendantIds = (menu: SysMenu): number[] => {
   const ids = [menu.id];
   menu.children?.forEach(child => ids.push(...descendantIds(child)));
   return ids;
-}
+};
 
 const parentOptions = computed(() => {
   const all = flatten(menuTree.value);
   if (!form.id) return all;
   const excluded: number[] = [];
-  function find(list: SysMenu[]) {
+  const find = (list: SysMenu[]) => {
     list.forEach(item => {
       if (item.id === form.id) excluded.push(...descendantIds(item));
       else if (item.children?.length) find(item.children);
     });
-  }
+  };
   find(menuTree.value);
   return all.filter(item => !excluded.includes(item.value));
 });
 
 const dialogVisible = ref(false);
-const dialogTitle = ref("新增菜单");
 const formRef = ref<FormInstance>();
 const form = reactive<{
   id: number | undefined;
@@ -343,11 +409,16 @@ const form = reactive<{
   roles: [],
   remark: ""
 });
-const rules = {
-  title: [{ required: true, message: "请输入菜单标题", trigger: "blur" }]
-};
+const dialogTitle = computed(() =>
+  form.id ? t("system.menu.editMenu") : t("system.menu.addMenu")
+);
+const rules = computed(() => ({
+  title: [
+    { required: true, message: t("system.menu.titleRule"), trigger: "blur" }
+  ]
+}));
 
-function openAdd(parentId = 0) {
+const openAdd = (parentId = 0) => {
   Object.assign(form, {
     id: undefined,
     parentId,
@@ -364,11 +435,10 @@ function openAdd(parentId = 0) {
     roles: [],
     remark: ""
   });
-  dialogTitle.value = "新增菜单";
   dialogVisible.value = true;
-}
+};
 
-function openEdit(row: SysMenu) {
+const openEdit = (row: SysMenu) => {
   Object.assign(form, {
     id: row.id,
     parentId: row.parentId,
@@ -385,11 +455,10 @@ function openEdit(row: SysMenu) {
     roles: [...(row.roles || [])],
     remark: row.remark || ""
   });
-  dialogTitle.value = "编辑菜单";
   dialogVisible.value = true;
-}
+};
 
-async function submitForm() {
+const submitForm = async () => {
   await formRef.value?.validate();
   const payload: any = {
     id: form.id,
@@ -415,7 +484,7 @@ async function submitForm() {
   }
   const res = form.id ? await editMenu(payload) : await addMenu(payload);
   ElMessage({
-    message: res.message || "操作成功",
+    message: res.message || t("common.operationSuccess"),
     type: res.success ? "success" : "error"
   });
   if (res.success) {
@@ -423,21 +492,24 @@ async function submitForm() {
     await loadData();
     await refreshAuthAndRoutes();
   }
-}
+};
 
-async function handleDelete(row: SysMenu) {
+const handleDelete = async (row: SysMenu) => {
   await ElMessageBox.confirm(
-    `确认删除「${row.title}」及其所有子菜单？该操作会同步清理角色的菜单权限。`,
-    "提示",
+    t("system.menu.deleteConfirm", { name: row.title }),
+    t("common.tip"),
     { type: "warning" }
   );
   const res = await deleteMenu(row.id);
-  ElMessage({ message: "删除成功", type: res.success ? "success" : "error" });
+  ElMessage({
+    message: res.message || t("common.deleteSuccess"),
+    type: res.success ? "success" : "error"
+  });
   if (res.success) {
     await loadData();
     await refreshAuthAndRoutes();
   }
-}
+};
 
 onMounted(loadData);
 </script>

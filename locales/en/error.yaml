@@ -1,0 +1,5 @@
+error:
+  forbidden: Sorry, you do not have permission to access this page
+  notFound: Sorry, the page you visited does not exist
+  serverError: Sorry, the server is erroring out
+  backHome: Back to Home

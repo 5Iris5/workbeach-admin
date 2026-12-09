@@ -1,0 +1,13 @@
+welcome:
+  greeting: 早上好，今天也加油👋
+  fallbackQuote: 把重要的事情做完，剩下的交给时间。
+  releaseTitle: 版本日志
+  allReleases: 全部版本
+  releaseEmpty: 暂无发布记录，在 GitHub 发布 Release 后自动展示
+  releaseFailed: GitHub 接口暂时不可用（可能是匿名请求配额已用完，每小时刷新），稍后重试
+  githubTitle: GitHub 项目信息
+  goRepo: 前往仓库
+  defaultBranch: 默认分支
+  license: 开源协议
+  lastPush: 最近推送
+  repoDesc: 后台管理系统（个人提炼版）

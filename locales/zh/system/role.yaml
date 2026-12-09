@@ -1,0 +1,20 @@
+role:
+  title: 角色管理
+  labelWidth: 80px
+  searchLabel: 角色名称/标识
+  addRole: 新增角色
+  editRole: 编辑角色
+  assignPerm: 分配权限
+  code: 角色标识
+  name: 角色名称
+  codePlaceholder: 如 admin
+  namePlaceholder: 如 超级管理员
+  codeRule: 请输入角色标识
+  nameRule: 请输入角色名称
+  deleteConfirm: 确认删除角色「{name}」？
+  permPanel:
+    title: 菜单权限（{name}）
+    searchPlaceholder: 搜索菜单权限
+    expandCollapse: 展开/折叠
+    checkAllLabel: 全选/全不选
+    linkage: 父子联动

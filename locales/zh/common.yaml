@@ -1,0 +1,21 @@
+common:
+  query: 查询
+  reset: 重置
+  add: 新增
+  edit: 编辑
+  delete: 删除
+  save: 保存
+  close: 关闭
+  cancel: 取消
+  confirm: 确定
+  tip: 提示
+  pleaseEnter: 请输入
+  enabled: 启用
+  disabled: 禁用
+  status: 状态
+  actions: 操作
+  role: 角色
+  remark: 备注
+  operationSuccess: 操作成功
+  deleteSuccess: 删除成功
+  saveSuccess: 保存成功

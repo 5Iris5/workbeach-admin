@@ -6,9 +6,12 @@
       <div class="user-row">
         <img :src="userAvatar" :style="avatarsStyle" />
         <div class="user-tips">
-          <p class="username dark:text-white">早上好，今天也加油👋</p>
+          <p class="username dark:text-white">
+            {{ t("welcome.greeting") }}
+          </p>
           <p class="date-text dark:text-white">
-            {{ today }} <span class="ml-3">{{ quote }}</span>
+            {{ today }}
+            <span class="ml-3">{{ quote || t("welcome.fallbackQuote") }}</span>
           </p>
         </div>
       </div>
@@ -22,20 +25,25 @@
 </template>
 
 <script setup lang="ts" name="Welcome">
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import dayjs from "dayjs";
 import "dayjs/locale/zh-cn";
 import { useNav } from "@/layout/hooks/useNav";
 import GithubCard from "./components/GithubCard.vue";
 import ReleaseTimeline from "./components/ReleaseTimeline.vue";
 
+const { t, locale } = useI18n();
 const { userAvatar, avatarsStyle } = useNav();
 dayjs.locale("zh-cn");
-const today = dayjs().format("YYYY年MM月DD日 dddd");
+const today = computed(() =>
+  locale.value === "zh"
+    ? dayjs().locale("zh-cn").format("YYYY年MM月DD日 dddd")
+    : dayjs().locale("en").format("dddd, MMMM D, YYYY")
+);
 
-// 本地兜底名言，一言接口请求失败时展示
-const fallbackQuote = "把重要的事情做完，剩下的交给时间。";
-const quote = ref(fallbackQuote);
+// 一言，请求失败时展示本地兜底名言
+const quote = ref("");
 
 const fetchQuote = async () => {
   try {
@@ -46,7 +54,7 @@ const fetchQuote = async () => {
       quote.value = `${data.hitokoto}${data.from ? ` —— ${data.from}` : ""}`;
     }
   } catch {
-    quote.value = fallbackQuote;
+    quote.value = "";
   }
 };
 

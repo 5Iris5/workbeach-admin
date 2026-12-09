@@ -1,0 +1,21 @@
+common:
+  query: Search
+  reset: Reset
+  add: Add
+  edit: Edit
+  delete: Delete
+  save: Save
+  close: Close
+  cancel: Cancel
+  confirm: Confirm
+  tip: Notice
+  pleaseEnter: Please enter
+  enabled: Enabled
+  disabled: Disabled
+  status: Status
+  actions: Actions
+  role: Role
+  remark: Remark
+  operationSuccess: Operation successful
+  deleteSuccess: Deleted successfully
+  saveSuccess: Saved successfully
