@@ -1,20 +1,21 @@
-role:
-  title: Role Management
-  labelWidth: 120px
-  searchLabel: Role Name/Code
-  addRole: Add Role
-  editRole: Edit Role
-  assignPerm: Assign Permissions
-  code: Role Code
-  name: Role Name
-  codePlaceholder: e.g. admin
-  namePlaceholder: e.g. Super Admin
-  codeRule: Please enter the role code
-  nameRule: Please enter the role name
-  deleteConfirm: 'Delete role "{name}"?'
-  permPanel:
-    title: Menu Permissions ({name})
-    searchPlaceholder: Search menu permissions
-    expandCollapse: Expand/Collapse
-    checkAllLabel: Check All/Uncheck All
-    linkage: Parent-child linkage
+system:
+  role:
+    title: Role Management
+    labelWidth: 120px
+    searchLabel: Role Name/Code
+    addRole: Add Role
+    editRole: Edit Role
+    assignPerm: Assign Permissions
+    code: Role Code
+    name: Role Name
+    codePlaceholder: e.g. admin
+    namePlaceholder: e.g. Super Admin
+    codeRule: Please enter the role code
+    nameRule: Please enter the role name
+    deleteConfirm: 'Delete role "{name}"?'
+    permPanel:
+      title: Menu Permissions ({name})
+      searchPlaceholder: Search menu permissions
+      expandCollapse: Expand/Collapse
+      checkAllLabel: Check All/Uncheck All
+      linkage: Parent-child linkage

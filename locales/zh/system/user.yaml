@@ -1,22 +1,23 @@
-user:
-  title: 用户管理
-  labelWidth: 80px
-  searchLabel: 用户名/昵称
-  addUser: 新增用户
-  editUser: 编辑用户
-  assignRole: 分配角色
-  assignRoleTitle: 分配角色
-  username: 用户名
-  nickname: 昵称
-  password: 密码
-  userNickname: 用户昵称
-  roleList: 角色列表
-  createdAt: 创建时间
-  loginAccount: 登录账号
-  displayName: 显示名称
-  pwdKeepTip: 不填则不修改
-  pwdDefaultTip: 默认 admin123
-  selectRole: 请选择角色
-  usernameRule: 请输入用户名
-  nicknameRule: 请输入昵称
-  deleteConfirm: 确认删除用户「{name}」？
+system:
+  user:
+    title: 用户管理
+    labelWidth: 80px
+    searchLabel: 用户名/昵称
+    addUser: 新增用户
+    editUser: 编辑用户
+    assignRole: 分配角色
+    assignRoleTitle: 分配角色
+    username: 用户名
+    nickname: 昵称
+    password: 密码
+    userNickname: 用户昵称
+    roleList: 角色列表
+    createdAt: 创建时间
+    loginAccount: 登录账号
+    displayName: 显示名称
+    pwdKeepTip: 不填则不修改
+    pwdDefaultTip: 默认 admin123
+    selectRole: 请选择角色
+    usernameRule: 请输入用户名
+    nicknameRule: 请输入昵称
+    deleteConfirm: 确认删除用户「{name}」？

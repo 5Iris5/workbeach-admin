@@ -1,73 +1,74 @@
-template:
-  # Left panel
-  controls: Controls
-  templates: Templates
-  # Canvas
-  canvasEmptyTitle: The canvas is empty
-  canvasEmptyDesc: Click or drag a control/template from the left panel to start designing
-  copy: Copy
-  delete: Delete
-  # Right property panel
-  title: Title
-  title1: Start time label
-  title2: End time label
-  tipsText: Placeholder
-  noteText: Note text
-  unit: Unit
-  decimalPlaces: Decimal places
-  option: Options
-  addOption: Add option
-  batchEdit: Batch edit
-  batchEditTip: One option per line, up to 50 characters each
-  dateType: Date type
-  uploadLimit: Upload limit
-  uploadLimitRange: 1-9 files
-  required: Required
-  noControlSelected: No control selected
-  noControlSelectedDesc: Click a control on the canvas to configure its properties
-  # Common buttons
-  cancel: Cancel
-  ok: OK
-  # Messages
-  templateExists: A template already exists on the canvas; only one is allowed
-  templateNoCopy: Templates cannot be copied
-  # Common placeholder texts (control type -> default tips)
-  enterTip: Please enter
-  selectTip: Please select
-  uploadTip: Please upload
-  # Default texts (keys map by index to control.ts defaults, see index.vue)
-  dateRangeLabels:
-    start: Start Time
-    end: End Time
-  optionLabels:
-    option1: Option 1
-    option2: Option 2
-    option3: Option 3
-  dateTypeValues:
-    type1: Year-Month-Day
-    type2: "Year-Month-Day  HH:mm"
-    type3: Year-Month
-    type4: Year-Month-Day AM/PM
-  # Control/template names: keys map to type / groups[].key in control.ts
-  controlNames:
-    input: Single-line Input
-    textarea: Multi-line Input
-    number: Number Input
-    select: Radio
-    checkbox: Checkbox
-    date: Date
-    dateRange: Date Range
-    note: Note
-    picture: Image
-    annex: Attachment
-    group_daily: Daily Report
-    group_weekly: Weekly Report
-    group_date_daily: Date
-    group_textarea_today: Today's Work
-    group_textarea_tomorrow: Tomorrow's Plan
-    group_dateRange_weekly: Week
-    group_textarea_weekly_plan: This Week Plan
-    group_textarea_weekly_summary: This Week Summary
-    group_number_rate: Completion Rate
-    group_date_finish: Completion Date
-    group_textarea_next_plan: Next Week's Plan
+feature:
+  template:
+    # Left panel
+    controls: Controls
+    templates: Templates
+    # Canvas
+    canvasEmptyTitle: The canvas is empty
+    canvasEmptyDesc: Click or drag a control/template from the left panel to start designing
+    copy: Copy
+    delete: Delete
+    # Right property panel
+    title: Title
+    title1: Start time label
+    title2: End time label
+    tipsText: Placeholder
+    noteText: Note text
+    unit: Unit
+    decimalPlaces: Decimal places
+    option: Options
+    addOption: Add option
+    batchEdit: Batch edit
+    batchEditTip: One option per line, up to 50 characters each
+    dateType: Date type
+    uploadLimit: Upload limit
+    uploadLimitRange: 1-9 files
+    required: Required
+    noControlSelected: No control selected
+    noControlSelectedDesc: Click a control on the canvas to configure its properties
+    # Common buttons
+    cancel: Cancel
+    ok: OK
+    # Messages
+    templateExists: A template already exists on the canvas; only one is allowed
+    templateNoCopy: Templates cannot be copied
+    # Common placeholder texts (control type -> default tips)
+    enterTip: Please enter
+    selectTip: Please select
+    uploadTip: Please upload
+    # Default texts (keys map by index to control.ts defaults, see index.vue)
+    dateRangeLabels:
+      start: Start Time
+      end: End Time
+    optionLabels:
+      option1: Option 1
+      option2: Option 2
+      option3: Option 3
+    dateTypeValues:
+      type1: Year-Month-Day
+      type2: "Year-Month-Day  HH:mm"
+      type3: Year-Month
+      type4: Year-Month-Day AM/PM
+    # Control/template names: keys map to type / groups[].key in control.ts
+    controlNames:
+      input: Single-line Input
+      textarea: Multi-line Input
+      number: Number Input
+      select: Radio
+      checkbox: Checkbox
+      date: Date
+      dateRange: Date Range
+      note: Note
+      picture: Image
+      annex: Attachment
+      group_daily: Daily Report
+      group_weekly: Weekly Report
+      group_date_daily: Date
+      group_textarea_today: Today's Work
+      group_textarea_tomorrow: Tomorrow's Plan
+      group_dateRange_weekly: Week
+      group_textarea_weekly_plan: This Week Plan
+      group_textarea_weekly_summary: This Week Summary
+      group_number_rate: Completion Rate
+      group_date_finish: Completion Date
+      group_textarea_next_plan: Next Week's Plan

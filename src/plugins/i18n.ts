@@ -8,11 +8,11 @@ import { storageLocal, isObject } from "@pureadmin/utils";
 import enLocale from "element-plus/es/locale/lang/en";
 import zhLocale from "element-plus/es/locale/lang/zh-cn";
 
-// 语言包目录：locales/<语言>/[目录/]词条.yaml（借鉴按页面拆词条的组织方式）
-// key 路径 = 所在目录路径 + yaml 内容的顶层 key，文件名仅作物理组织、不影响 key：
-//   locales/zh/login.yaml 中 login: { pureUsername }  -> t("login.pureUsername")
-//   locales/zh/layout.yaml 中 buttons: { pureLogin }  -> t("buttons.pureLogin")
-//   locales/zh/routes/welcome.yaml 中 welcome: { title } -> t("routes.welcome.title")
+// 语言包目录：locales/<语言>/[目录/]*.yaml（与 i18n Ally 的 namespace: false 模式对齐）
+// 目录与文件名仅作物理组织、均不参与 key；key 完全由 yaml 内容顶层的命名空间决定：
+//   locales/zh/login.yaml 中 login: { pureUsername }            -> t("login.pureUsername")
+//   locales/zh/layout.yaml 中 buttons: { pureLogin }           -> t("buttons.pureLogin")
+//   locales/zh/system/user.yaml 中 system: { user: { title } } -> t("system.user.title")
 // 新增词条只需在对应语言目录下新建/编辑 yaml 文件，无需改动本文件
 const localeModules = import.meta.glob("../../locales/**/*.y(a)?ml", {
   eager: true
@@ -35,20 +35,12 @@ function deepMerge(target, source) {
 const projectMessages = (() => {
   const messages = {};
   Object.entries(localeModules).forEach(([path, mod]: any) => {
-    // '../../locales/zh/routes/welcome.yaml' -> ['zh', ['routes']]（末段为文件名，不参与 key）
-    const matched = path.match(/locales\/([^/]+)\/(.+)\.ya?ml$/);
+    // '../../locales/zh/system/user.yaml' -> ['zh']，目录不参与 key，内容顶层即命名空间
+    const matched = path.match(/locales\/([^/]+)\/.+\.ya?ml$/);
     if (!matched || !mod.default) return;
-    const [, lang, rest] = matched;
+    const [, lang] = matched;
     messages[lang] = messages[lang] || {};
-    let cursor = messages[lang];
-    rest
-      .split("/")
-      .slice(0, -1)
-      .forEach(key => {
-        cursor[key] = cursor[key] || {};
-        cursor = cursor[key];
-      });
-    deepMerge(cursor, mod.default);
+    deepMerge(messages[lang], mod.default);
   });
   return messages;
 })();

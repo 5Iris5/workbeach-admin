@@ -1,29 +1,30 @@
-map:
-  title: 考勤地点选点（Leaflet + OSM）
-  searchPlaceholder: 输入考勤地点
-  search: 搜索
-  meter: 米
-  lng: 经度：
-  lat: 纬度：
-  tileSource: 瓦片源：
-  address: 地址：
-  addressPlaceholder: 点击地图任意位置选点，将自动逆解析地址
-  copyCoordinate: 复制坐标
-  confirmSelect: 确认选择
-  allSourcesFailed: 所有瓦片源均不可用，请检查网络
-  invalidPoint: 坐标非法，请重新选点
-  noAddress: 未解析到地址
-  coordOutOfRange: 坐标越界（纬度须∈[-90,90]，经度须∈[-180,180]）：{lat}, {lng}
-  parsing: 解析中...
-  noPlaceName: 未解析到具体地名
-  noPlaceNameSea: 未解析到具体地名（可能为海洋等无数据区域）
-  addressParseFail: 地址解析失败：{msg}
-  copyFail: 复制失败，请手动复制：{text}
-  clickMapFirst: 请先点击地图选点
-  copied: 已复制：{text}
-  searching: 检索中...
-  noResult: 未找到相关地点
-  searchFail: 检索失败：{msg}
-  located: 已定位：{name}
-  sourceTianditu: 天地图
-  sourceOsm: OSM 官方
+feature:
+  map:
+    title: 考勤地点选点（Leaflet + OSM）
+    searchPlaceholder: 输入考勤地点
+    search: 搜索
+    meter: 米
+    lng: 经度：
+    lat: 纬度：
+    tileSource: 瓦片源：
+    address: 地址：
+    addressPlaceholder: 点击地图任意位置选点，将自动逆解析地址
+    copyCoordinate: 复制坐标
+    confirmSelect: 确认选择
+    allSourcesFailed: 所有瓦片源均不可用，请检查网络
+    invalidPoint: 坐标非法，请重新选点
+    noAddress: 未解析到地址
+    coordOutOfRange: 坐标越界（纬度须∈[-90,90]，经度须∈[-180,180]）：{lat}, {lng}
+    parsing: 解析中...
+    noPlaceName: 未解析到具体地名
+    noPlaceNameSea: 未解析到具体地名（可能为海洋等无数据区域）
+    addressParseFail: 地址解析失败：{msg}
+    copyFail: 复制失败，请手动复制：{text}
+    clickMapFirst: 请先点击地图选点
+    copied: 已复制：{text}
+    searching: 检索中...
+    noResult: 未找到相关地点
+    searchFail: 检索失败：{msg}
+    located: 已定位：{name}
+    sourceTianditu: 天地图
+    sourceOsm: OSM 官方

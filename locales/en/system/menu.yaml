@@ -1,37 +1,38 @@
-menu:
-  title: Menu Management
-  labelWidth: 130px
-  searchLabel: Menu Name
-  tip: Menu types include directory, menu and button permissions; button permissions are assigned via roles after being checked
-  addMenu: Add Menu
-  editMenu: Edit Menu
-  titleLabel: Menu Title
-  type: Type
-  dir: Directory
-  menu: Menu
-  button: Button
-  path: Path
-  component: Component
-  permission: Permission
-  sort: Sort
-  parentMenu: Parent Menu
-  rootDir: Root directory
-  titlePlaceholder: Menu display name
-  routePath: Route Path
-  pathPlaceholder: e.g. /system/user
-  icon: Icon
-  iconPlaceholder: e.g. ep:user
-  routeName: Route Name
-  namePlaceholder: e.g. SystemUser
-  componentPlaceholder: Please select an existing page
-  permissionPlaceholder: e.g. system:user:add
-  visibleLabel: Menu
-  show: Show
-  hide: Hide
-  keepAliveLabel: Page Cache
-  cache: Cache
-  noCache: No cache
-  allowRoles: Allowed Roles
-  rolesPlaceholder: Leave empty for all roles
-  titleRule: Please enter the menu title
-  deleteConfirm: 'Delete "{name}" and all its sub-menus? This will also clean up the menu permissions of related roles.'
+system:
+  menu:
+    title: Menu Management
+    labelWidth: 130px
+    searchLabel: Menu Name
+    tip: Menu types include directory, menu and button permissions; button permissions are assigned via roles after being checked
+    addMenu: Add Menu
+    editMenu: Edit Menu
+    titleLabel: Menu Title
+    type: Type
+    dir: Directory
+    menu: Menu
+    button: Button
+    path: Path
+    component: Component
+    permission: Permission
+    sort: Sort
+    parentMenu: Parent Menu
+    rootDir: Root directory
+    titlePlaceholder: Menu display name
+    routePath: Route Path
+    pathPlaceholder: e.g. /system/user
+    icon: Icon
+    iconPlaceholder: e.g. ep:user
+    routeName: Route Name
+    namePlaceholder: e.g. SystemUser
+    componentPlaceholder: Please select an existing page
+    permissionPlaceholder: e.g. system:user:add
+    visibleLabel: Menu
+    show: Show
+    hide: Hide
+    keepAliveLabel: Page Cache
+    cache: Cache
+    noCache: No cache
+    allowRoles: Allowed Roles
+    rolesPlaceholder: Leave empty for all roles
+    titleRule: Please enter the menu title
+    deleteConfirm: 'Delete "{name}" and all its sub-menus? This will also clean up the menu permissions of related roles.'

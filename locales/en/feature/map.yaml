@@ -1,29 +1,30 @@
-map:
-  title: "Attendance Location Picker (Leaflet + OSM)"
-  searchPlaceholder: Enter attendance location
-  search: Search
-  meter: m
-  lng: "Longitude: "
-  lat: "Latitude: "
-  tileSource: "Tile Source: "
-  address: "Address: "
-  addressPlaceholder: Click anywhere on the map to pick a point, the address will be resolved automatically
-  copyCoordinate: Copy Coordinates
-  confirmSelect: Confirm
-  allSourcesFailed: All tile sources are unavailable, please check the network
-  invalidPoint: Invalid coordinates, please pick again
-  noAddress: No address resolved
-  coordOutOfRange: "Coordinates out of range (lat ∈ [-90,90], lng ∈ [-180,180]): {lat}, {lng}"
-  parsing: "Resolving..."
-  noPlaceName: No specific place name resolved
-  noPlaceNameSea: No specific place name resolved (possibly an area with no data such as the ocean)
-  addressParseFail: "Address resolution failed: {msg}"
-  copyFail: "Copy failed, please copy manually: {text}"
-  clickMapFirst: Please click on the map to pick a point first
-  copied: "Copied: {text}"
-  searching: "Searching..."
-  noResult: No matching places found
-  searchFail: "Search failed: {msg}"
-  located: "Located: {name}"
-  sourceTianditu: Tianditu
-  sourceOsm: OSM Official
+feature:
+  map:
+    title: "Attendance Location Picker (Leaflet + OSM)"
+    searchPlaceholder: Enter attendance location
+    search: Search
+    meter: m
+    lng: "Longitude: "
+    lat: "Latitude: "
+    tileSource: "Tile Source: "
+    address: "Address: "
+    addressPlaceholder: Click anywhere on the map to pick a point, the address will be resolved automatically
+    copyCoordinate: Copy Coordinates
+    confirmSelect: Confirm
+    allSourcesFailed: All tile sources are unavailable, please check the network
+    invalidPoint: Invalid coordinates, please pick again
+    noAddress: No address resolved
+    coordOutOfRange: "Coordinates out of range (lat ∈ [-90,90], lng ∈ [-180,180]): {lat}, {lng}"
+    parsing: "Resolving..."
+    noPlaceName: No specific place name resolved
+    noPlaceNameSea: No specific place name resolved (possibly an area with no data such as the ocean)
+    addressParseFail: "Address resolution failed: {msg}"
+    copyFail: "Copy failed, please copy manually: {text}"
+    clickMapFirst: Please click on the map to pick a point first
+    copied: "Copied: {text}"
+    searching: "Searching..."
+    noResult: No matching places found
+    searchFail: "Search failed: {msg}"
+    located: "Located: {name}"
+    sourceTianditu: Tianditu
+    sourceOsm: OSM Official

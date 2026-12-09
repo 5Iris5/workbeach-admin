@@ -1,73 +1,74 @@
-template:
-  # 左侧面板
-  controls: 控件
-  templates: 模板
-  # 画布
-  canvasEmptyTitle: 画布为空
-  canvasEmptyDesc: 从左侧点击或拖拽控件/模板，开始设计表单
-  copy: 复制
-  delete: 删除
-  # 右侧属性面板
-  title: 标题
-  title1: 开始时间名称
-  title2: 结束时间名称
-  tipsText: 提示文字
-  noteText: 说明文字
-  unit: 单位
-  decimalPlaces: 小数位数
-  option: 选项
-  addOption: 添加选项
-  batchEdit: 批量编辑
-  batchEditTip: 每行文本对应一个选项，每项最多 50 个字符
-  dateType: 日期类型
-  uploadLimit: 文件上传数量
-  uploadLimitRange: 1-9 个
-  required: 必填
-  noControlSelected: 未选中控件
-  noControlSelectedDesc: 点击画布中的控件后，可在此配置属性
-  # 通用按钮
-  cancel: 取消
-  ok: 确定
-  # 提示消息
-  templateExists: 画布中已存在模板，模板仅可添加一个
-  templateNoCopy: 模板不支持复制
-  # 通用占位文案（控件类型 -> 默认 tips）
-  enterTip: 请输入
-  selectTip: 请选择
-  uploadTip: 请上传
-  # 默认文案词条（key 与 control.ts 默认结构按索引对应，见 index.vue）
-  dateRangeLabels:
-    start: 开始时间
-    end: 结束时间
-  optionLabels:
-    option1: 选项1
-    option2: 选项2
-    option3: 选项3
-  dateTypeValues:
-    type1: 年-月-日
-    type2: "年-月-日  时：分"
-    type3: 年-月
-    type4: 年-月-日 上午/下午
-  # 控件/模板名称：key 与 control.ts 的 type / groups[].key 一一对应
-  controlNames:
-    input: 单行输入框
-    textarea: 多行输入框
-    number: 数字输入框
-    select: 单选框
-    checkbox: 多选框
-    date: 日期
-    dateRange: 日期区间
-    note: 说明文字
-    picture: 图片
-    annex: 附件
-    group_daily: 日报
-    group_weekly: 周报
-    group_date_daily: 日期
-    group_textarea_today: 今日工作内容
-    group_textarea_tomorrow: 明日计划
-    group_dateRange_weekly: 周次
-    group_textarea_weekly_plan: 本周计划
-    group_textarea_weekly_summary: 本周总结
-    group_number_rate: 完成率
-    group_date_finish: 完成时间
-    group_textarea_next_plan: 下周计划
+feature:
+  template:
+    # 左侧面板
+    controls: 控件
+    templates: 模板
+    # 画布
+    canvasEmptyTitle: 画布为空
+    canvasEmptyDesc: 从左侧点击或拖拽控件/模板，开始设计表单
+    copy: 复制
+    delete: 删除
+    # 右侧属性面板
+    title: 标题
+    title1: 开始时间名称
+    title2: 结束时间名称
+    tipsText: 提示文字
+    noteText: 说明文字
+    unit: 单位
+    decimalPlaces: 小数位数
+    option: 选项
+    addOption: 添加选项
+    batchEdit: 批量编辑
+    batchEditTip: 每行文本对应一个选项，每项最多 50 个字符
+    dateType: 日期类型
+    uploadLimit: 文件上传数量
+    uploadLimitRange: 1-9 个
+    required: 必填
+    noControlSelected: 未选中控件
+    noControlSelectedDesc: 点击画布中的控件后，可在此配置属性
+    # 通用按钮
+    cancel: 取消
+    ok: 确定
+    # 提示消息
+    templateExists: 画布中已存在模板，模板仅可添加一个
+    templateNoCopy: 模板不支持复制
+    # 通用占位文案（控件类型 -> 默认 tips）
+    enterTip: 请输入
+    selectTip: 请选择
+    uploadTip: 请上传
+    # 默认文案词条（key 与 control.ts 默认结构按索引对应，见 index.vue）
+    dateRangeLabels:
+      start: 开始时间
+      end: 结束时间
+    optionLabels:
+      option1: 选项1
+      option2: 选项2
+      option3: 选项3
+    dateTypeValues:
+      type1: 年-月-日
+      type2: "年-月-日  时：分"
+      type3: 年-月
+      type4: 年-月-日 上午/下午
+    # 控件/模板名称：key 与 control.ts 的 type / groups[].key 一一对应
+    controlNames:
+      input: 单行输入框
+      textarea: 多行输入框
+      number: 数字输入框
+      select: 单选框
+      checkbox: 多选框
+      date: 日期
+      dateRange: 日期区间
+      note: 说明文字
+      picture: 图片
+      annex: 附件
+      group_daily: 日报
+      group_weekly: 周报
+      group_date_daily: 日期
+      group_textarea_today: 今日工作内容
+      group_textarea_tomorrow: 明日计划
+      group_dateRange_weekly: 周次
+      group_textarea_weekly_plan: 本周计划
+      group_textarea_weekly_summary: 本周总结
+      group_number_rate: 完成率
+      group_date_finish: 完成时间
+      group_textarea_next_plan: 下周计划

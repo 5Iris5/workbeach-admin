@@ -1,37 +1,38 @@
-menu:
-  title: 菜单管理
-  labelWidth: 90px
-  searchLabel: 菜单名称
-  tip: 菜单类型分为目录、菜单和按钮权限；按钮权限勾选后由角色分配
-  addMenu: 新增菜单
-  editMenu: 编辑菜单
-  titleLabel: 菜单标题
-  type: 类型
-  dir: 目录
-  menu: 菜单
-  button: 按钮
-  path: 路径
-  component: 组件
-  permission: 权限标识
-  sort: 排序
-  parentMenu: 上级菜单
-  rootDir: 根目录
-  titlePlaceholder: 菜单显示名称
-  routePath: 路由路径
-  pathPlaceholder: 如 /system/user
-  icon: 图标
-  iconPlaceholder: 如 ep:user
-  routeName: 路由名称
-  namePlaceholder: 如 SystemUser
-  componentPlaceholder: 请选择已存在的页面
-  permissionPlaceholder: 如 system:user:add
-  visibleLabel: 菜单
-  show: 显示
-  hide: 隐藏
-  keepAliveLabel: 缓存页面
-  cache: 缓存
-  noCache: 不缓存
-  allowRoles: 允许角色
-  rolesPlaceholder: 不选表示所有角色可见
-  titleRule: 请输入菜单标题
-  deleteConfirm: 确认删除「{name}」及其所有子菜单？该操作会同步清理角色的菜单权限。
+system:
+  menu:
+    title: 菜单管理
+    labelWidth: 90px
+    searchLabel: 菜单名称
+    tip: 菜单类型分为目录、菜单和按钮权限；按钮权限勾选后由角色分配
+    addMenu: 新增菜单
+    editMenu: 编辑菜单
+    titleLabel: 菜单标题
+    type: 类型
+    dir: 目录
+    menu: 菜单
+    button: 按钮
+    path: 路径
+    component: 组件
+    permission: 权限标识
+    sort: 排序
+    parentMenu: 上级菜单
+    rootDir: 根目录
+    titlePlaceholder: 菜单显示名称
+    routePath: 路由路径
+    pathPlaceholder: 如 /system/user
+    icon: 图标
+    iconPlaceholder: 如 ep:user
+    routeName: 路由名称
+    namePlaceholder: 如 SystemUser
+    componentPlaceholder: 请选择已存在的页面
+    permissionPlaceholder: 如 system:user:add
+    visibleLabel: 菜单
+    show: 显示
+    hide: 隐藏
+    keepAliveLabel: 缓存页面
+    cache: 缓存
+    noCache: 不缓存
+    allowRoles: 允许角色
+    rolesPlaceholder: 不选表示所有角色可见
+    titleRule: 请输入菜单标题
+    deleteConfirm: 确认删除「{name}」及其所有子菜单？该操作会同步清理角色的菜单权限。
