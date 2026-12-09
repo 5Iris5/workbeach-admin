@@ -64,7 +64,7 @@ function seed(state: DbState) {
       id: state.nextMenuId++,
       parentId: 0,
       type: "dir",
-      title: "系统管理",
+      title: "menus.pureSystem",
       path: "/system",
       icon: "ep:setting",
       sort: 10,
@@ -75,7 +75,7 @@ function seed(state: DbState) {
       id: state.nextMenuId++,
       parentId: 1,
       type: "menu",
-      title: "用户管理",
+      title: "menus.pureSystemUser",
       name: "SystemUser",
       path: "/system/user",
       component: "system/user/index",
@@ -89,7 +89,7 @@ function seed(state: DbState) {
       id: state.nextMenuId++,
       parentId: 1,
       type: "menu",
-      title: "角色管理",
+      title: "menus.pureSystemRole",
       name: "SystemRole",
       path: "/system/role",
       component: "system/role/index",
@@ -103,7 +103,7 @@ function seed(state: DbState) {
       id: state.nextMenuId++,
       parentId: 1,
       type: "menu",
-      title: "菜单管理",
+      title: "menus.pureSystemMenu",
       name: "SystemMenu",
       path: "/system/menu",
       component: "system/menu/index",
@@ -116,16 +116,16 @@ function seed(state: DbState) {
   ];
 
   const buttonDefs: Array<[number, string, string]> = [
-    [2, "新增用户", "system:user:add"],
-    [2, "编辑用户", "system:user:edit"],
-    [2, "删除用户", "system:user:delete"],
-    [2, "分配角色", "system:user:assignRole"],
-    [3, "新增角色", "system:role:add"],
-    [3, "编辑角色", "system:role:edit"],
-    [3, "删除角色", "system:role:delete"],
-    [4, "新增菜单", "system:menu:add"],
-    [4, "编辑菜单", "system:menu:edit"],
-    [4, "删除菜单", "system:menu:delete"]
+    [2, "menus.pureUserAdd", "system:user:add"],
+    [2, "menus.pureUserEdit", "system:user:edit"],
+    [2, "menus.pureUserDelete", "system:user:delete"],
+    [2, "menus.pureUserAssignRole", "system:user:assignRole"],
+    [3, "menus.pureRoleAdd", "system:role:add"],
+    [3, "menus.pureRoleEdit", "system:role:edit"],
+    [3, "menus.pureRoleDelete", "system:role:delete"],
+    [4, "menus.pureMenuAdd", "system:menu:add"],
+    [4, "menus.pureMenuEdit", "system:menu:edit"],
+    [4, "menus.pureMenuDelete", "system:menu:delete"]
   ];
   buttonDefs.forEach(([parentId, title, permission], index) => {
     state.menus.push({
@@ -147,7 +147,7 @@ function seed(state: DbState) {
       id: featureDirId,
       parentId: 0,
       type: "dir",
-      title: "功能",
+      title: "menus.pureFeature",
       path: "/feature",
       icon: "ep:grid",
       sort: 5,
@@ -158,7 +158,7 @@ function seed(state: DbState) {
       id: state.nextMenuId++,
       parentId: featureDirId,
       type: "menu",
-      title: "地图",
+      title: "menus.pureFeatureMap",
       name: "FeatureMap",
       path: "/feature/map",
       component: "feature/map/index",
@@ -172,7 +172,7 @@ function seed(state: DbState) {
       id: state.nextMenuId++,
       parentId: featureDirId,
       type: "menu",
-      title: "模板配置",
+      title: "menus.pureFeatureTemplate",
       name: "FeatureTemplate",
       path: "/feature/template",
       component: "feature/template/index",
@@ -415,13 +415,13 @@ export function buildMenuTree(): any[] {
     .map(menu => toNode(menu));
 }
 
-/** 可选组件白名单：必须是项目里真实存在的视图文件 */
+/** 可选组件白名单：必须是项目里真实存在的视图文件（label 为 i18n key，前端展示时转换） */
 export const componentOptions = [
-  { value: "system/user/index", label: "用户管理页" },
-  { value: "system/role/index", label: "角色管理页" },
-  { value: "system/menu/index", label: "菜单管理页" },
-  { value: "feature/map/index", label: "地图页" },
-  { value: "feature/template/index", label: "模板配置页" }
+  { value: "system/user/index", label: "menus.pureComponentUser" },
+  { value: "system/role/index", label: "menus.pureComponentRole" },
+  { value: "system/menu/index", label: "menus.pureComponentMenu" },
+  { value: "feature/map/index", label: "menus.pureComponentMap" },
+  { value: "feature/template/index", label: "menus.pureComponentTemplate" }
 ];
 
 function collectChildrenIds(id: number): number[] {

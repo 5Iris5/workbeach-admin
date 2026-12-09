@@ -72,6 +72,29 @@ menus:
   purePermissionButton: 按钮权限
   purePermissionButtonRouter: 路由返回按钮权限
   purePermissionButtonLogin: 登录接口返回按钮权限
+  pureFeature: 功能
+  pureFeatureMap: 地图
+  pureFeatureTemplate: 模板配置
+  pureSystem: 系统管理
+  pureSystemUser: 用户管理
+  pureSystemRole: 角色管理
+  pureSystemMenu: 菜单管理
+  pureUserAdd: 新增用户
+  pureUserEdit: 编辑用户
+  pureUserDelete: 删除用户
+  pureUserAssignRole: 分配角色
+  pureRoleAdd: 新增角色
+  pureRoleEdit: 编辑角色
+  pureRoleDelete: 删除角色
+  pureRoleAssignPerm: 分配权限
+  pureMenuAdd: 新增菜单
+  pureMenuEdit: 编辑菜单
+  pureMenuDelete: 删除菜单
+  pureComponentUser: 用户管理页
+  pureComponentRole: 角色管理页
+  pureComponentMenu: 菜单管理页
+  pureComponentMap: 地图页
+  pureComponentTemplate: 模板配置页
 status:
   pureLoad: 加载中...
   pureMessage: 消息

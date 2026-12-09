@@ -72,6 +72,29 @@ menus:
   purePermissionButton: Button Permission
   purePermissionButtonRouter: Route return button permission
   purePermissionButtonLogin: Login interface return button permission
+  pureFeature: Feature
+  pureFeatureMap: Map
+  pureFeatureTemplate: Template
+  pureSystem: System
+  pureSystemUser: User Management
+  pureSystemRole: Role Management
+  pureSystemMenu: Menu Management
+  pureUserAdd: Add User
+  pureUserEdit: Edit User
+  pureUserDelete: Delete User
+  pureUserAssignRole: Assign Roles
+  pureRoleAdd: Add Role
+  pureRoleEdit: Edit Role
+  pureRoleDelete: Delete Role
+  pureRoleAssignPerm: Assign Permissions
+  pureMenuAdd: Add Menu
+  pureMenuEdit: Edit Menu
+  pureMenuDelete: Delete Menu
+  pureComponentUser: User Management Page
+  pureComponentRole: Role Management Page
+  pureComponentMenu: Menu Management Page
+  pureComponentMap: Map Page
+  pureComponentTemplate: Template Page
 status:
   pureLoad: Loading...
   pureMessage: Message

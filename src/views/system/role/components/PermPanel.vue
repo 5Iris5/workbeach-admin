@@ -61,6 +61,7 @@ import { ElMessage, ElTooltip } from "element-plus";
 import { getMenuTree } from "@/api/system/menu";
 import { getRoleMenus, assignRoleMenus } from "@/api/system/role";
 import type { SysMenu } from "@/api/system/types";
+import { transformI18n } from "@/plugins/i18n";
 import Search from "~icons/ep/search";
 import Close from "~icons/ep/close";
 import Check from "~icons/ep/check";
@@ -104,6 +105,14 @@ const filterNode = (value: string, data: any) => {
   return String(data.label ?? "").includes(value);
 };
 
+/** 菜单标题可能为 i18n key（如 menus.pureSystemUser），展示前转换为当前语言 */
+const translateTree = (nodes: any[]): any[] =>
+  nodes.map(node => ({
+    ...node,
+    label: transformI18n(node.label ?? node.title),
+    children: node.children?.length ? translateTree(node.children) : undefined
+  }));
+
 const onCheckAllChange = (val: boolean | string | number) => {
   const tree = treeRef.value;
   if (!tree) return;
@@ -145,7 +154,7 @@ onMounted(async () => {
       getRoleMenus(props.roleId)
     ]);
     if (treeRes.success) {
-      menuTree.value = treeRes.data;
+      menuTree.value = translateTree(treeRes.data);
       await nextTick();
       treeRef.value?.setCheckedKeys(
         checkedRes.success ? checkedRes.data : [],

@@ -49,7 +49,11 @@
           prop="title"
           :label="t('system.menu.titleLabel')"
           min-width="200"
-        />
+        >
+          <template #default="{ row }">
+            {{ transformI18n(row.title) }}
+          </template>
+        </el-table-column>
         <el-table-column :label="t('system.menu.type')" width="110">
           <template #default="{ row }">
             <el-tag
@@ -198,7 +202,7 @@
                 v-for="item in componentOptions"
                 :key="item.value"
                 :value="item.value"
-                :label="`${item.label} (${item.value})`"
+                :label="`${transformI18n(item.label)} (${item.value})`"
               />
             </el-select>
           </el-form-item>
@@ -287,6 +291,7 @@ import {
 import { getRoleList } from "@/api/system/role";
 import type { SysMenu, SysRole } from "@/api/system/types";
 import { refreshAuthAndRoutes } from "@/utils/permission";
+import { transformI18n } from "@/plugins/i18n";
 import Search from "~icons/ep/search";
 import RefreshLeft from "~icons/ep/refresh-left";
 import Plus from "~icons/ep/plus";
@@ -308,7 +313,7 @@ const filteredMenuTree = computed(() => {
     const result: SysMenu[] = [];
     nodes.forEach(node => {
       const children = node.children?.length ? walk(node.children) : [];
-      if (node.title.includes(keyword)) {
+      if (transformI18n(node.title).includes(keyword)) {
         result.push({ ...node });
       } else if (children.length) {
         result.push({ ...node, children });
@@ -348,7 +353,7 @@ const flatten = (
   tree.forEach(item => {
     result.push({
       value: item.id,
-      label: `${"— ".repeat(level)}${item.title}`
+      label: `${"— ".repeat(level)}${transformI18n(item.title)}`
     });
     if (item.children?.length)
       result.push(...flatten(item.children, level + 1));
